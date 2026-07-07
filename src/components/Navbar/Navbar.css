@@ -1,0 +1,111 @@
+.navbar{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 clamp(24px,6vw,80px);transition:background .4s,padding .4s}
+.navbar.scrolled{background:rgba(13,27,30,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.navbar.scrolled .navbar-inner{height:60px}
+.navbar-logo{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.navbar-logo-main{font-family:'Cinzel',serif;font-size:.92rem;font-weight:500;letter-spacing:.3em;color:#FAFAFA;text-transform:uppercase;line-height:1}
+.navbar-logo-sub{font-family:'Jost',sans-serif;font-weight:200;font-size:.5rem;letter-spacing:.5em;color:rgba(250,250,250,.45);text-transform:uppercase}
+.navbar-links{display:flex;align-items:center;gap:clamp(20px,3vw,44px);list-style:none}
+.navbar-links a{font-family:'Jost',sans-serif;font-weight:300;font-size:.72rem;letter-spacing:.22em;color:rgba(250,250,250,.6);text-transform:uppercase;transition:color .3s;position:relative;padding-bottom:4px}
+.navbar-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:#40916C;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.navbar-links a:hover{color:#FAFAFA}
+.navbar-links a:hover::after{width:100%}
+.navbar-links a.active{color:#FAFAFA}
+.navbar-links a.active::after{width:100%}
+.navbar-cta{font-family:'Jost',sans-serif;font-weight:300;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#0D1B1E;background:#F5F3E7;padding:10px 24px;transition:background .3s,transform .2s;margin-left:16px}
+.navbar-cta:hover{background:#C4D4BF;transform:translateY(-1px)}
+.navbar-burger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.navbar-burger span{width:22px;height:1px;background:#FAFAFA;transition:transform .3s,opacity .3s}
+.navbar-mobile{display:none;position:fixed;inset:0;background:rgba(13,27,30,.98);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.navbar-mobile.open{display:flex}
+.navbar-mobile a{font-family:'Cinzel',serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:400;letter-spacing:.2em;color:rgba(250,250,250,.7);text-transform:uppercase;transition:color .3s}
+.navbar-mobile a:hover{color:#FAFAFA}
+@media(max-width:768px){.navbar-links,.navbar-cta{display:none}.navbar-burger{display:flex}}
+/* ── Dropdown Villes ── */
+.navbar-dropdown-wrap { position: relative; }
+
+.navbar-dropdown-btn {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(250,250,250,.6);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  transition: color .3s;
+}
+.navbar-dropdown-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: #40916C;
+  transition: width .35s cubic-bezier(.4,0,.2,1);
+}
+.navbar-dropdown-btn:hover { color: #FAFAFA; }
+.navbar-dropdown-btn:hover::after { width: 100%; }
+.navbar-dropdown-btn.active { color: #FAFAFA; }
+.navbar-dropdown-btn.active::after { width: 100%; }
+
+.navbar-dropdown-arrow {
+  font-size: .6rem;
+  display: inline-block;
+  transition: transform .25s;
+  line-height: 1;
+}
+.navbar-dropdown-arrow.open { transform: rotate(180deg); }
+
+.navbar-dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10,21,16,.97);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(64,145,108,.15);
+  min-width: 180px;
+  padding: 8px 0;
+  animation: dropDown .2s ease-out;
+  z-index: 600;
+}
+@keyframes dropDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.navbar-dropdown-item {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(250,250,250,.55);
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+  border-left: 2px solid transparent;
+}
+.navbar-dropdown-item:hover {
+  background: rgba(64,145,108,.08);
+  color: #FAFAFA;
+  border-left-color: #40916C;
+}
+.navbar-dropdown-item.active {
+  color: #D4AF37;
+  border-left-color: #D4AF37;
+}
+
+/* Mobile — villes en plus petit */
+.navbar-mobile a.city-mobile {
+  font-size: clamp(1rem,2.5vw,1.4rem);
+  color: rgba(250,250,250,.45);
+  letter-spacing: .3em;
+}

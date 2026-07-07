@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════
+   TRAVEL.CSS
+═══════════════════════════════════════ */
+
+.travel-page {
+  min-height: 100vh;
+  background: var(--ink);
+  padding-top: 72px;
+}
+
+/* ── Hero ── */
+.travel-hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.travel-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(to right,
+      rgba(6,13,8,.96) 0%,
+      rgba(6,13,8,.75) 55%,
+      rgba(6,13,8,.45) 100%),
+    radial-gradient(ellipse 100% 80% at 65% 50%,
+      #0d2a1a 0%, #060d08 70%);
+  animation: travelBgZoom 18s ease-in-out infinite alternate;
+}
+@keyframes travelBgZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.05); }
+}
+.travel-hero-content { position: relative; z-index: 5; padding: clamp(80px,10vh,120px) 0; }
+
+/* Navigation sections */
+.travel-nav {
+  position: sticky; top: 72px; z-index: 50;
+  background: rgba(8,15,10,.97);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(64,145,108,.1);
+  padding: 16px 0;
+}
+.travel-nav-inner {
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.travel-nav-btn {
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .66rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(250,250,250,.4); background: transparent;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 8px 16px; cursor: pointer; transition: all .25s;
+}
+.travel-nav-btn:hover { border-color: rgba(64,145,108,.4); color: rgba(196,212,191,.85); }
+.travel-nav-btn.active { background: var(--forest); border-color: var(--forest); color: var(--white); }
+
+/* ── Sections communes ── */
+.travel-section {
+  padding: clamp(60px,8vh,110px) 0;
+}
+.travel-section.alt { background: #080f0a; }
+.travel-section.dark { background: #060d08; }
+
+/* ── Vaccins ── */
+.vaccines-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 3px;
+  margin-top: 48px;
+}
+.vaccine-card {
+  padding: 32px 26px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.08);
+  border-top: 3px solid transparent;
+  transition: background .3s, border-color .3s, transform .3s;
+  position: relative;
+}
+.vaccine-card:hover { background: rgba(64,145,108,.04); transform: translateY(-4px); }
+.vaccine-card.obligatoire { border-top-color: #d04030; }
+.vaccine-card.recommande  { border-top-color: #e8a020; }
+.vaccine-card.optionnel   { border-top-color: #2d8a50; }
+
+.vaccine-badge {
+  display: inline-block;
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .54rem; letter-spacing: .28em; text-transform: uppercase;
+  padding: 3px 10px; margin-bottom: 14px;
+}
+.vaccine-badge.obligatoire { background: rgba(180,40,35,.2); color: #ffb0ac; border: 1px solid rgba(200,60,50,.3); }
+.vaccine-badge.recommande  { background: rgba(160,105,15,.2); color: #ffd080; border: 1px solid rgba(200,140,20,.3); }
+.vaccine-badge.optionnel   { background: rgba(25,85,50,.2);   color: #90d8a8; border: 1px solid rgba(40,130,80,.3); }
+
+.vaccine-name {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 400;
+  color: var(--white); margin-bottom: 8px; letter-spacing: .06em;
+}
+.vaccine-desc {
+  font-family: var(--font-body); font-style: italic;
+  font-size: .88rem; color: rgba(250,250,250,.48); line-height: 1.72;
+  margin-bottom: 14px;
+}
+.vaccine-timing {
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .68rem; letter-spacing: .14em;
+  color: var(--lagoon); display: flex; align-items: center; gap: 6px;
+}
+.vaccine-timing::before { content: '⏱'; font-size: .8rem; }
+
+/* Alerte paludisme */
+.malaria-alert {
+  background: rgba(160,105,15,.12);
+  border: 1px solid rgba(200,140,20,.25);
+  border-left: 3px solid #e8a020;
+  padding: 24px 28px;
+  margin-top: 32px;
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.malaria-icon { font-size: 1.8rem; flex-shrink: 0; }
+.malaria-title {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 400;
+  color: #ffd080; margin-bottom: 8px; letter-spacing: .06em;
+}
+.malaria-text {
+  font-family: var(--font-body); font-style: italic;
+  font-size: .9rem; color: rgba(250,250,250,.55); line-height: 1.72;
+}
+
+/* ── Checklist avant départ ── */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 3px;
+  margin-top: 48px;
+}
+.checklist-group {
+  padding: 32px 28px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.07);
+}
+.checklist-group-title {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 400;
+  color: var(--white); margin-bottom: 20px; letter-spacing: .08em;
+  display: flex; align-items: center; gap: 10px;
+}
+.checklist-group-icon { font-size: 1.2rem; }
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 12px; cursor: pointer;
+}
+.checklist-item:last-child { margin-bottom: 0; }
+.checklist-box {
+  width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+  border: 1px solid rgba(64,145,108,.35); background: transparent;
+  transition: background .25s, border-color .25s; position: relative;
+}
+.checklist-item.checked .checklist-box {
+  background: var(--lagoon); border-color: var(--lagoon);
+}
+.checklist-item.checked .checklist-box::after {
+  content: '✓'; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); font-size: 10px; color: var(--ink);
+}
+.checklist-label {
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .8rem; color: rgba(250,250,250,.5);
+  line-height: 1.6; letter-spacing: .03em; transition: color .25s;
+}
+.checklist-item.checked .checklist-label {
+  color: rgba(250,250,250,.25); text-decoration: line-through;
+}
+.checklist-progress {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid rgba(64,145,108,.1);
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--lagoon);
+}
+.checklist-bar {
+  height: 2px; background: rgba(64,145,108,.12);
+  margin-top: 8px; border-radius: 1px; overflow: hidden;
+}
+.checklist-bar-fill {
+  height: 100%; background: var(--lagoon);
+  border-radius: 1px; transition: width .5s var(--ease-luxury);
+}
+
+/* ── Infos pratiques ── */
+.practical-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 3px;
+  margin-top: 48px;
+}
+.practical-card {
+  padding: 32px 26px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.07);
+  transition: background .3s, border-color .3s;
+}
+.practical-card:hover {
+  background: rgba(64,145,108,.05);
+  border-color: rgba(64,145,108,.2);
+}
+.practical-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.practical-title {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 400;
+  color: var(--white); margin-bottom: 10px; letter-spacing: .07em;
+}
+.practical-text {
+  font-family: var(--font-body); font-style: italic;
+  font-size: .9rem; color: rgba(250,250,250,.48); line-height: 1.75;
+}
+.practical-highlight {
+  font-family: var(--font-display); font-size: 1.1rem;
+  color: var(--lagoon); margin-top: 12px; display: block;
+}
+
+/* ── Urgences / contacts ── */
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 3px;
+  margin-top: 48px;
+}
+.emergency-card {
+  padding: 28px 24px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.08);
+  display: flex; gap: 18px; align-items: flex-start;
+  transition: background .3s;
+}
+.emergency-card:hover { background: rgba(64,145,108,.04); }
+.emergency-icon {
+  font-size: 1.6rem; flex-shrink: 0;
+  width: 48px; height: 48px;
+  border: 1px solid rgba(64,145,108,.2);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(64,145,108,.06);
+}
+.emergency-title {
+  font-family: var(--font-display); font-size: .95rem; font-weight: 400;
+  color: var(--white); margin-bottom: 4px; letter-spacing: .06em;
+}
+.emergency-number {
+  font-family: var(--font-display); font-size: 1.3rem;
+  color: var(--lagoon); margin-bottom: 4px;
+}
+.emergency-desc {
+  font-family: var(--font-ui); font-weight: 300;
+  font-size: .74rem; color: rgba(250,250,250,.38);
+  line-height: 1.6; letter-spacing: .04em;
+}
+
+/* ── Météo / saisons ── */
+.seasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 3px;
+  margin-top: 48px;
+}
+.season-card {
+  padding: 28px 22px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.07);
+  border-top: 2px solid transparent;
+  text-align: center;
+  transition: background .3s, transform .3s;
+}
+.season-card:hover { background: rgba(64,145,108,.04); transform: translateY(-3px); }
+.season-card.dry   { border-top-color: #D4AF37; }
+.season-card.rain  { border-top-color: #4a90d9; }
+.season-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+.season-name {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 400;
+  color: var(--white); margin-bottom: 6px; letter-spacing: .08em;
+}
+.season-months {
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: .62rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--lagoon); margin-bottom: 12px;
+}
+.season-text {
+  font-family: var(--font-body); font-style: italic;
+  font-size: .82rem; color: rgba(250,250,250,.45); line-height: 1.65;
+}
+.season-temp {
+  font-family: var(--font-display); font-size: 1.2rem;
+  color: rgba(250,250,250,.6); margin-top: 10px; display: block;
+}
+
+@media (max-width:1000px) {
+  .vaccines-grid { grid-template-columns: repeat(2,1fr); }
+  .practical-grid { grid-template-columns: repeat(2,1fr); }
+  .seasons-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width:640px) {
+  .vaccines-grid { grid-template-columns: 1fr; }
+  .checklist-grid { grid-template-columns: 1fr; }
+  .emergency-grid { grid-template-columns: 1fr; }
+  .practical-grid { grid-template-columns: 1fr; }
+  .seasons-grid { grid-template-columns: 1fr 1fr; }
+}

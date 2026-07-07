@@ -1,0 +1,32 @@
+.ldr{position:fixed;inset:0;z-index:1000;background:#060e09;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ldr-sky{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(18,44,26,.55) 0%,transparent 65%),radial-gradient(ellipse 100% 40% at 50% 100%,rgba(10,28,16,.8) 0%,transparent 60%);opacity:0;animation:lSky 1.8s ease-out .2s forwards}
+@keyframes lSky{to{opacity:1}}
+.ldr-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:min(520px,80vw);height:min(520px,80vw);background:radial-gradient(circle,rgba(28,58,36,.45) 0%,rgba(14,34,20,.25) 40%,transparent 72%);opacity:0;animation:lGlow 2.4s ease-out .6s forwards}
+@keyframes lGlow{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ldr-fog{position:absolute;bottom:0;left:0;right:0;height:42%;overflow:hidden;pointer-events:none}
+.ldr-fog-a,.ldr-fog-b,.ldr-fog-c{position:absolute;bottom:0;left:-20%;right:-20%;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:0}
+.ldr-fog-a{height:110%;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(22,56,32,.72) 0%,transparent 70%);animation:fogRise 2s ease-out .3s forwards}
+.ldr-fog-b{height:80%;background:radial-gradient(ellipse 70% 55% at 35% 100%,rgba(16,44,24,.55) 0%,transparent 68%);animation:fogRise 2.6s ease-out .55s forwards,fogDrift 18s ease-in-out 3s infinite}
+.ldr-fog-c{height:65%;background:radial-gradient(ellipse 70% 55% at 68% 100%,rgba(16,44,24,.5) 0%,transparent 68%);animation:fogRise 2.8s ease-out .8s forwards,fogDrift 22s ease-in-out 3s infinite reverse}
+@keyframes fogRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fogDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(3%)}}
+.ldr-vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 88% 88% at 50% 50%,transparent 38%,rgba(3,8,4,.9) 100%)}
+.ldr-trees{position:absolute;bottom:0;left:0;right:0;height:72%;opacity:0;animation:treesIn 2.2s ease-out .5s forwards;filter:blur(.5px)}
+@keyframes treesIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.ldr-scene{position:absolute;inset:0;animation:sceneZoom 5s ease-in-out forwards}
+@keyframes sceneZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.ldr-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;-webkit-user-select:none;user-select:none}
+.ldr-line{display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .8s ease-out 1.4s forwards;margin-bottom:18px}
+.ldr-line-bar{width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(90,140,101,.6))}
+.ldr-line-bar.r{background:linear-gradient(90deg,rgba(90,140,101,.6),transparent)}
+.ldr-line-dot{width:3px;height:3px;border-radius:50%;background:rgba(125,201,138,.7)}
+.ldr-title{font-family:'Cinzel',serif;font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:400;letter-spacing:.28em;color:#ede8df;line-height:1;opacity:0;animation:fadeUp .95s cubic-bezier(.2,.6,.3,1) 1.6s forwards;text-shadow:0 2px 40px rgba(10,30,14,.8)}
+.ldr-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.9rem,1.8vw,1.2rem);letter-spacing:.36em;color:rgba(90,140,101,.85);margin-top:14px;opacity:0;animation:fadeUp .85s ease-out 2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.ldr-bar{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:min(200px,48vw);opacity:0;animation:fadeUp .6s ease-out 2.3s forwards;z-index:10}
+.ldr-bar-track{height:1px;background:rgba(90,140,101,.15);overflow:hidden}
+.ldr-bar-fill{height:100%;background:linear-gradient(90deg,#2e5038,#7dc98a);transform:scaleX(0);transform-origin:left;animation:barFill 3s cubic-bezier(.4,0,.2,1) 2.4s forwards}
+@keyframes barFill{to{transform:scaleX(1)}}
+.ldr-bar-label{font-family:'Jost',sans-serif;font-weight:200;font-size:.55rem;letter-spacing:.42em;color:rgba(90,140,101,.5);text-align:center;margin-top:10px;text-transform:uppercase}
+.ldr-exit{animation:ldrExit 1s ease-in-out forwards!important}
+@keyframes ldrExit{to{opacity:0;pointer-events:none}}

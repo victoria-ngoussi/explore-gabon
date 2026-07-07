@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════
+   MENTIONSLEGALES.CSS
+═══════════════════════════════════════ */
+
+.ml-page {
+  min-height: 100vh;
+  background: var(--ink);
+  padding-top: 72px;
+}
+
+/* ── Hero ── */
+.ml-hero {
+  padding: clamp(60px,10vh,120px) 0 clamp(40px,6vh,72px);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(64,145,108,.1);
+}
+.ml-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 10% 50%,
+      rgba(27,67,50,.3) 0%, transparent 60%),
+    var(--ink);
+}
+.ml-hero .container { position: relative; z-index: 1; }
+
+/* ── Layout ── */
+.ml-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  min-height: 60vh;
+  border-top: none;
+}
+
+/* ── Sidebar navigation ── */
+.ml-sidebar {
+  padding: 48px 32px;
+  background: #0a1510;
+  border-right: 1px solid rgba(64,145,108,.08);
+  position: sticky;
+  top: 72px;
+  height: fit-content;
+}
+.ml-sidebar-title {
+  font-family: var(--font-ui);
+  font-weight: 200;
+  font-size: .58rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--lagoon);
+  margin-bottom: 24px;
+}
+.ml-nav-link {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: rgba(250,250,250,.38);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(64,145,108,.06);
+  cursor: pointer;
+  transition: color .3s, padding-left .3s;
+  text-decoration: none;
+  background: none;
+  border-left: none;
+  border-top: none;
+  border-right: none;
+  width: 100%;
+  text-align: left;
+}
+.ml-nav-link:hover {
+  color: rgba(196,212,191,.85);
+  padding-left: 8px;
+}
+.ml-nav-link.active {
+  color: var(--white);
+  padding-left: 8px;
+  border-bottom-color: rgba(64,145,108,.15);
+}
+.ml-nav-link:last-child { border-bottom: none; }
+
+/* ── Contenu ── */
+.ml-content {
+  padding: clamp(48px,6vw,80px);
+}
+
+.ml-section {
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(64,145,108,.08);
+  scroll-margin-top: 100px;
+}
+.ml-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.ml-section-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: rgba(64,145,108,.1);
+  line-height: 1;
+  margin-bottom: -8px;
+}
+.ml-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem,2.5vw,1.8rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: .06em;
+}
+.ml-section-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: .98rem;
+  color: rgba(250,250,250,.52);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.ml-section-text strong {
+  color: rgba(250,250,250,.75);
+  font-style: normal;
+}
+.ml-section-text a {
+  color: var(--lagoon);
+  text-decoration: none;
+  transition: color .3s;
+}
+.ml-section-text a:hover { color: var(--white); }
+
+.ml-highlight {
+  background: rgba(64,145,108,.05);
+  border-left: 2px solid var(--lagoon);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: .82rem;
+  color: rgba(250,250,250,.55);
+  line-height: 1.7;
+  letter-spacing: .03em;
+}
+.ml-highlight strong { color: var(--lagoon); font-weight: 400; }
+
+.ml-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+.ml-table th, .ml-table td {
+  padding: 12px 16px;
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-align: left;
+  border-bottom: 1px solid rgba(64,145,108,.08);
+}
+.ml-table th {
+  color: var(--lagoon);
+  font-size: .62rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  background: rgba(64,145,108,.04);
+}
+.ml-table td { color: rgba(250,250,250,.48); }
+.ml-table tr:last-child td { border-bottom: none; }
+
+.ml-update {
+  margin-top: 48px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(64,145,108,.08);
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: .72rem;
+  color: rgba(250,250,250,.3);
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .ml-layout { grid-template-columns: 1fr; }
+  .ml-sidebar { position: static; border-right: none; border-bottom: 1px solid rgba(64,145,108,.08); }
+}
