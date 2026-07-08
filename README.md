@@ -18,8 +18,8 @@ Explore Gabon est une plateforme qui met en valeur le patrimoine touristique et 
 - [ ] Fiches détaillées par lieu (description, photos, localisation)
 - [ ] Système de recherche / filtres
 - [ ] Carte ou liste des destinations
-- [ ] [à compléter : autre fonctionnalité]
-- [ ] [à compléter : autre fonctionnalité]
+- [ ] [Visualisation de quelques villes du gabon ]
+- [ ] [Guide de voyage ]
 
 ## 🛠️ Stack technique
 
