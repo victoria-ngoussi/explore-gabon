@@ -289,19 +289,20 @@
   transition: opacity .5s var(--ease-luxury);
 }
 .wildlife-overlay.active { opacity: 1; }
-.wildlife-emoji {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(3.5rem, 7vw, 5.5rem);
-  transition: transform .5s var(--ease-luxury);
-  -webkit-user-select: none;
-  user-select: none;
-  filter: drop-shadow(0 4px 24px rgba(0,0,0,.4));
+.wildlife-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform .9s var(--ease-luxury), filter .9s var(--ease-luxury);
+  filter: saturate(.85) brightness(.85);
 }
-.wildlife-emoji.zoomed {
-  transform: translate(-50%, calc(-50% - 10px)) scale(1.12);
+.wildlife-photo.zoomed {
+  transform: scale(1.08);
+  filter: saturate(1) brightness(.95);
 }
+/* l'overlay et le texte restent au-dessus de la photo */
+.wildlife-overlay, .wildlife-info { z-index: 1; }
 .wildlife-info {
   position: relative;
   z-index: 2;

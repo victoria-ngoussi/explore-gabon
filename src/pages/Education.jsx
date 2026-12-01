@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './Education.css';
 
@@ -92,37 +93,37 @@ const TIMELINE = [
 
 const GEO_CARDS = [
   {
-    icon: '🌊',
+    icon: 'waves',
     title: "Océan Atlantique",
     text: "855 km de côtes atlantiques bordent l'ouest du Gabon. Entre plages de sable blanc, mangroves et estuaires, ce littoral est l'un des moins perturbés d'Afrique de l'Ouest. Les eaux chaudes (26-29°C) accueillent baleines, dauphins et tortues.",
     stat: '855 km de côtes',
   },
   {
-    icon: '🌿',
+    icon: 'leaf',
     title: "Forêt équatoriale",
     text: "85% du territoire est couvert par une forêt équatoriale dense, âgée de plusieurs millions d'années. Le Gabon se situe sur l'équateur, bénéficiant d'un climat chaud et humide toute l'année avec 1 500 à 3 000 mm de pluie annuelle.",
     stat: '85% de couverture forestière',
   },
   {
-    icon: '🏔️',
+    icon: 'mountain',
     title: "Relief & Montagnes",
     text: "Le relief gabonais est dominé par le Massif du Chaillu et les Monts de Cristal au nord-ouest. Le point culminant est le Mont Iboundji (1 575 m) dans le Massif du Chaillu. Les plateaux de l'est (Batéké) s'élèvent à 700-800 m.",
     stat: '1 575 m — Mont Iboundji',
   },
   {
-    icon: '💧',
+    icon: 'droplets',
     title: "L'Ogooué — Fleuve Royal",
     text: "Long de 1 200 km, l'Ogooué est le fleuve principal du Gabon et l'un des plus grands d'Afrique centrale. Il traverse 7 des 9 provinces et constitue la principale voie de communication historique. Son delta forme un écosystème de mangroves unique.",
     stat: '1 200 km de long',
   },
   {
-    icon: '☀️',
+    icon: 'sun',
     title: "Climat équatorial",
     text: "Le Gabon a un climat équatorial chaud et humide : température moyenne 25-28°C, humidité 80-90%. Deux saisons des pluies (mars-mai et octobre-décembre) alternent avec deux saisons sèches. L'équateur traverse le pays à hauteur de Lambaréné.",
     stat: '25-28°C toute l\'année',
   },
   {
-    icon: '🦋',
+    icon: 'sprout',
     title: "Biodiversité record",
     text: "Le Gabon abrite 80% de la faune forestière d'Afrique centrale : 35 000 gorilles, 60 000 éléphants, 640 espèces d'oiseaux, 1 000 espèces de papillons et plus de 8 000 espèces végétales. Un laboratoire naturel unique sur Terre.",
     stat: '80% de la faune d\'Afrique centrale',
@@ -131,42 +132,42 @@ const GEO_CARDS = [
 
 const PEOPLES = [
   {
-    icon: '🗿',
+    icon: 'landmark',
     name: 'Peuple Fang',
     zone: 'Nord · Woleu-Ntem · Estuaire',
     text: "Le peuple Fang est le plus nombreux du Gabon (~30% de la population). Guerriers et artistes, ils sont réputés pour leurs sculptures en bois — notamment les célèbres têtes de reliquaire byeri — et leur maîtrise de la harpe à 8 cordes ngombi. Le rite initiatique Bwiti, inscrit à l'UNESCO, trouve ses origines chez les Fang.",
     tags: ['Sculpture byeri', 'Harpe ngombi', 'Rite Bwiti', 'Agriculture'],
   },
   {
-    icon: '🎭',
+    icon: 'drama',
     name: 'Peuple Punu',
     zone: 'Sud · Ngounié · Nyanga',
     text: "Les Punu sont célèbres dans le monde entier pour leurs masques Okuyi à visage blanc, symboles de l'esprit des ancêtres. Ces masques, portés lors de cérémonies funéraires par des danseurs sur des échasses, représentent une femme idéalisée. Ils sont exposés dans les plus grands musées du monde.",
     tags: ['Masques Okuyi', 'Danse sur échasses', 'Cérémonies funéraires'],
   },
   {
-    icon: '⛵',
+    icon: 'boat',
     name: 'Peuple Myènè',
     zone: 'Côte · Estuaire · Ogooué-Maritime',
     text: "Maîtres des eaux et navigateurs exceptionnels, les Myènè (dont les Mpongwè) ont été les premiers intermédiaires commerciaux entre l'intérieur du Gabon et les Européens. Libreville est fondée sur leurs terres ancestrales. Leur culture maritime et leur sens du commerce sont légendaires.",
     tags: ['Navigation', 'Commerce', 'Diplomatie', 'Culture maritime'],
   },
   {
-    icon: '🌿',
+    icon: 'leaf',
     name: 'Peuples Pygmées Baka',
     zone: 'Forêts profondes · Woleu-Ntem · Ogooué-Ivindo',
     text: "Les Baka sont les habitants originels de la forêt gabonaise, présents depuis 60 000 ans. Chasseurs-cueilleurs nomades, ils possèdent une connaissance encyclopédique des plantes médicinales, des animaux et des cycles forestiers. Leur musique polyphonique (chant yodlé aka) est classée au patrimoine immatériel de l'UNESCO.",
     tags: ['Médecine traditionnelle', 'Chant aka UNESCO', 'Chasse traditionnelle'],
   },
   {
-    icon: '🔮',
+    icon: 'sparkles',
     name: 'Peuple Mitsogo',
     zone: 'Centre · Ngounié',
     text: "Les Mitsogo sont les gardiens du Bwiti dans sa forme la plus pure — une philosophie initiatique millénaire qui utilise l'iboga (plante hallucinogène sacrée) pour communiquer avec les ancêtres. Le Bwiti mitsogo, décrit comme 'la religion de la forêt', est pratiqué lors de cérémonies nocturnes intenses.",
     tags: ['Bwiti originel', 'Iboga sacré', 'Rites initiatiques'],
   },
   {
-    icon: '⚒️',
+    icon: 'hammer',
     name: 'Peuple Nzebi',
     zone: 'Centre-Est · Ogooué-Lolo · Haut-Ogooué',
     text: "Les Nzebi sont réputés pour leur excellence dans la forge et le travail du métal — une tradition millénaire qui leur valut un rôle central dans les échanges commerciaux de la région. Leurs forgerons étaient considérés comme des personnages sacrés, intermédiaires entre le monde des vivants et celui des esprits.",
@@ -207,37 +208,37 @@ const MASKS = [
 
 const ECONOMY = [
   {
-    icon: '🛢️',
+    icon: 'fuel',
     title: 'Pétrole',
     text: "Découvert en 1956 au large de Port-Gentil, le pétrole représente encore 50% des recettes d'exportation du Gabon. Les réserves s'épuisent progressivement et le pays diversifie son économie vers le tourisme vert et l'industrie du bois certifié.",
     num: '50% des exports',
   },
   {
-    icon: '⛏️',
+    icon: 'pickaxe',
     title: 'Manganèse',
     text: "Le Gabon est le 1er producteur mondial de manganèse de haute qualité. Les mines de Moanda (Haut-Ogooué) exploitent depuis 1962 l'un des plus grands gisements mondiaux. Ce métal est indispensable à la fabrication de l'acier inoxydable.",
     num: 'N°1 mondial',
   },
   {
-    icon: '🌳',
+    icon: 'tree',
     title: 'Bois & Forêt',
     text: "L'okoumé, bois léger et résistant endémique au Gabon, est exporté massivement. Depuis 2010, le Gabon interdit l'exportation de grumes brutes, favorisant la transformation locale. Le pays vise une gestion durable certifiée FSC de ses forêts.",
     num: '230 000 km² de forêts',
   },
   {
-    icon: '🌿',
+    icon: 'leaf',
     title: 'Tourisme vert',
     text: "L'écotourisme est le secteur d'avenir du Gabon. Les 13 parcs nationaux, la faune exceptionnelle et les plages préservées attirent des voyageurs du monde entier. Le gouvernement investit massivement dans les lodges écotouristiques certifiés.",
     num: 'Secteur en forte croissance',
   },
   {
-    icon: '☀️',
+    icon: 'sun',
     title: 'Énergie',
     text: "Le Gabon développe son potentiel hydroélectrique avec le complexe de Poubara sur l'Ogooué. L'objectif est de couvrir 80% des besoins en électricité par des énergies renouvelables d'ici 2030, réduisant la dépendance aux centrales thermiques au fioul.",
     num: '80% ENR visés en 2030',
   },
   {
-    icon: '🎓',
+    icon: 'graduation',
     title: 'Éducation & Jeunesse',
     text: "Avec un taux d'alphabétisation de 84%, le Gabon est l'un des pays les plus instruits d'Afrique subsaharienne. L'Université Omar Bongo de Libreville accueille 20 000 étudiants. Le pays investit dans la formation aux métiers de l'environnement et du tourisme.",
     num: '84% d\'alphabétisation',
@@ -336,7 +337,7 @@ function MaskModal({ mask, onClose }) {
             <div className="edu-modal-name">{mask.name}</div>
             <p className="edu-modal-text">{mask.desc}</p>
             <p className="edu-modal-text" style={{ marginTop:14, color:'rgba(212,175,55,.65)' }}>
-              💡 {mask.detail}
+              <Icon name="lightbulb" className="icon-inline"/>{mask.detail}
             </p>
           </div>
           <button className="edu-modal-close" onClick={onClose}>
@@ -525,7 +526,7 @@ export default function Education() {
             <div className="edu-geo-grid">
               {GEO_CARDS.map((c,i) => (
                 <div key={i} className={`edu-geo-card reveal reveal-d${(i%3)+1}`}>
-                  <span className="edu-geo-icon">{c.icon}</span>
+                  <span className="edu-geo-icon"><Icon name={c.icon}/></span>
                   <div className="edu-geo-title">{c.title}</div>
                   <p className="edu-geo-text">{c.text}</p>
                   <span className="edu-geo-stat">{c.stat}</span>
@@ -567,7 +568,7 @@ export default function Education() {
             <div className="edu-cultures-grid">
               {PEOPLES.map((p,i) => (
                 <div key={i} className={`edu-culture-card reveal reveal-d${(i%2)+1}`}>
-                  <div className="edu-culture-icon-wrap">{p.icon}</div>
+                  <div className="edu-culture-icon-wrap"><Icon name={p.icon}/></div>
                   <div>
                     <div className="edu-culture-name">{p.name}</div>
                     <div className="edu-culture-zone">{p.zone}</div>
@@ -605,7 +606,7 @@ export default function Education() {
               >
                 <img src={mask.img} alt={mask.name}/>
                 <div className="edu-mask-overlay"/>
-                <div className="edu-mask-zoom">🔍</div>
+                <div className="edu-mask-zoom"><Icon name="search"/></div>
                 <div className="edu-mask-info">
                   <div className="edu-mask-name">{mask.name}</div>
                   <div className="edu-mask-people">{mask.people}</div>
@@ -647,7 +648,7 @@ export default function Education() {
             <div className="edu-economy-grid">
               {ECONOMY.map((e,i) => (
                 <div key={i} className={`edu-eco-card reveal reveal-d${(i%3)+1}`}>
-                  <span className="edu-eco-icon">{e.icon}</span>
+                  <span className="edu-eco-icon"><Icon name={e.icon}/></span>
                   <div className="edu-eco-title">{e.title}</div>
                   <p className="edu-eco-text">{e.text}</p>
                   <span className="edu-eco-num">{e.num}</span>

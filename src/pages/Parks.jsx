@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './Parks.css';
 
@@ -20,7 +21,7 @@ const PARKS = [
     area: '4 969',
     status: 'UNESCO Patrimoine Mondial',
     accent: '#2D6A4F',
-    emoji: '🌿',
+    icon: 'leaf',
     featured: true,
     shortDesc: "Joyau du patrimoine mondial, la Lopé est l'unique parc africain combinant forêt équatoriale dense et savanes anciennes. Un espace où la préhistoire et la nature sauvage se rencontrent.",
     histoire: "La Lopé est l'un des espaces naturels protégés les plus anciens du Gabon. Une réserve de faune y fut créée dès 1946 par les autorités coloniales françaises, puis transformée en parc national en 2002. En 2007, l'UNESCO l'inscrit sur la Liste du Patrimoine Mondial en raison de l'exceptionnelle combinaison forêt-savane et de la présence de milliers de gravures rupestres datant du néolithique.",
@@ -38,7 +39,7 @@ const PARKS = [
     area: '1 550',
     status: 'Éden Africain',
     accent: '#40916C',
-    emoji: '🐘',
+    icon: 'paw',
     featured: true,
     shortDesc: "Surnommé 'l'Afrique des derniers Édens', Loango est le seul endroit sur Terre où l'on peut voir des éléphants et des buffles se promener sur la plage, au bord de l'océan Atlantique.",
     histoire: "Loango était à l'origine une réserve de faune créée dans les années 1950. Élevé au rang de parc national en 2002, il est rapidement devenu l'une des destinations écotouristiques les plus prisées d'Afrique. L'explorateur américain Michael Fay y réalisa des photos iconiques d'éléphants surfant dans les vagues, faisant le tour du monde et attirant l'attention internationale sur le Gabon.",
@@ -56,7 +57,7 @@ const PARKS = [
     area: '3 000',
     status: 'Réserve de Biosphère UNESCO',
     accent: '#1B4332',
-    emoji: '💧',
+    icon: 'droplets',
     featured: false,
     shortDesc: "Sanctuaire de forêt primaire traversé par la rivière Ivindo, ce parc abrite les majestueuses chutes Kongou, parmi les plus larges d'Afrique, et l'une des plus grandes densités de grands mammifères du continent.",
     histoire: "La région d'Ivindo fut l'une des dernières à être explorée par les Européens au Gabon, tant la forêt y est dense et inhospitalière. Classé en 2002, ce parc est inscrit en Réserve de Biosphère UNESCO. La rivière Ivindo, longue de 400 km, est l'un des derniers fleuves africains à couler en grande partie dans une forêt entièrement intacte.",
@@ -74,7 +75,7 @@ const PARKS = [
     area: '7 560',
     status: 'Forêt primaire transfrontalière',
     accent: '#255c42',
-    emoji: '🦍',
+    icon: 'paw',
     featured: false,
     shortDesc: "Le plus grand parc du Gabon et l'un des plus grands massifs de forêt tropicale intacte d'Afrique centrale. Une forteresse végétale quasi inaccessible abritant des milliers d'éléphants et de gorilles.",
     histoire: "Minkébé est longtemps resté une zone blanche sur les cartes, tellement la forêt y est impénétrable. Classé en 2002, il s'inscrit dans le cadre du trinational Dja-Odzala-Minkébé (TRIDOM), l'un des plus grands espaces naturels protégés d'Afrique. Ce parc a été le théâtre d'une épidémie d'Ebola dans les années 1990 qui décima les populations de gorilles.",
@@ -92,7 +93,7 @@ const PARKS = [
     area: '970',
     status: 'Site Ramsar · Tortues luth',
     accent: '#40916C',
-    emoji: '🐢',
+    icon: 'turtle',
     featured: false,
     shortDesc: "Une fine bande de terre entre l'Atlantique et la lagune Ndogo, Mayumba est le sanctuaire mondial le plus important pour la nidification de la tortue luth, plus grande tortue marine du monde.",
     histoire: "Mayumba est l'une des rares plages encore vierges d'Afrique occidentale. La protection de ce site a été initiée dans les années 1980 par des biologistes américains fascinés par la concentration exceptionnelle de tortues luth. Classé parc national en 2002 et site Ramsar en 2009, Mayumba accueille chaque année entre 8 000 et 12 000 femelles venues pondre.",
@@ -110,7 +111,7 @@ const PARKS = [
     area: '870',
     status: 'Porte de Libreville',
     accent: '#1B4332',
-    emoji: '🐬',
+    icon: 'fish',
     featured: false,
     shortDesc: "En face de Libreville, accessible en 20 minutes de pirogue, Pongara est le parc national le plus proche d'une capitale en Afrique. Mangroves, plages de sable blanc et dauphins à portée de main.",
     histoire: "Pongara est une presqu'île qui ferme l'estuaire du Gabon au sud. Longtemps utilisée comme lieu de villégiature par les colons français, elle fut classée réserve puis parc national pour protéger ses mangroves et ses plages de nidification. C'est à Pongara que des esclaves libérés fondèrent les premières colonies qui donnèrent naissance à Libreville en 1849.",
@@ -128,7 +129,7 @@ const PARKS = [
     area: '5 020',
     status: 'Réserve de gorilles',
     accent: '#1e4535',
-    emoji: '🦛',
+    icon: 'paw',
     featured: false,
     shortDesc: "Grand parc peu fréquenté du sud-ouest gabonais, Moukalaba-Doudou abrite l'une des populations de gorilles les mieux étudiées du monde grâce au projet de recherche de Beauval Nature.",
     histoire: "La région de Moukalaba était historiquement un territoire de chasse des peuples Vili et Punu. Classé en 2002, ce parc est resté longtemps méconnu car difficile d'accès. Depuis 2006, le projet de recherche de Beauval Nature y conduit un programme d'habituation des gorilles, permettant aujourd'hui des observations à très courte distance.",
@@ -146,7 +147,7 @@ const PARKS = [
     area: '2 050',
     status: 'Savanes & Réintroduction',
     accent: '#2d6a4f',
-    emoji: '🌾',
+    icon: 'wheat',
     featured: false,
     shortDesc: "Parc unique au Gabon pour ses vastes savanes herbeuses, les Plateaux Batéké sont le site du programme de réintroduction du lion et du lycaon en Afrique centrale mené par l'ONG Projet Congo.",
     histoire: "Les plateaux Batéké sont habités depuis des millénaires par le peuple Téké, fameux pour sa sculpture en bois. Ces savanes d'altitude (700–800 m) sont une anomalie climatique au cœur de la forêt équatoriale gabonaise. Classé en 2002, ce parc accueille depuis 2015 le programme de réintroduction du lion du Congo mené par Sébastien Duffillot (Projet Congo).",
@@ -164,7 +165,7 @@ const PARKS = [
     area: '1 070',
     status: 'Forêt de montagne',
     accent: '#1e5c42',
-    emoji: '🏔',
+    icon: 'mountain',
     featured: false,
     shortDesc: "Parc montagneux peu connu, Waka protège des forêts d'altitude exceptionnelles sur les reliefs du Massif du Chaillu. Sa végétation unique et son isolement en font un espace d'exploration pour les aventuriers.",
     histoire: "Le Massif du Chaillu, qui s'étend sur le parc de Waka, porte le nom de l'explorateur franco-américain Paul du Chaillu, premier Occidental à avoir décrit le gorille de plaine en 1856 lors de ses expéditions dans cette région. Le parc fut classé en 2002 et reste l'un des moins explorés du pays.",
@@ -182,7 +183,7 @@ const PARKS = [
     area: '690',
     status: 'Biodiversité endémique',
     accent: '#1e4535',
-    emoji: '🦜',
+    icon: 'bird',
     featured: false,
     shortDesc: "Le plus petit parc du Gabon par superficie, Birougou protège un massif montagneux isolé abritant des espèces végétales et animales endémiques introuvables ailleurs sur Terre.",
     histoire: "Le mont Birougou (1 100 m) a longtemps été considéré comme un site sacré par les populations locales Tsogo et Punu. Classé en 2002, ce minuscule parc est l'objet de recherches botaniques intensives qui révèlent régulièrement de nouvelles espèces végétales. Sa faible superficie masque une densité de biodiversité exceptionnelle.",
@@ -200,7 +201,7 @@ const PARKS = [
     area: '1 160',
     status: 'Nord-Est frontalier',
     accent: '#255c42',
-    emoji: '🌲',
+    icon: 'pine',
     featured: false,
     shortDesc: "Parc frontalier avec le Cameroun dans l'extrême nord-est du Gabon, Mwagna protège un corridor forestier crucial pour la faune transfrontalière entre les deux pays.",
     histoire: "Mwagna fut créé en 2002 pour consolider le dispositif de protection des forêts du nord gabonais, en continuité avec les parcs camerounais voisins. Il forme avec Minkébé un vaste corridor de forêt primaire d'importance continentale pour la conservation des grands singes.",
@@ -218,7 +219,7 @@ const PARKS = [
     area: '540',
     status: 'Site Ramsar · Mangroves',
     accent: '#1B4332',
-    emoji: '🦩',
+    icon: 'bird',
     featured: false,
     shortDesc: "En banlieue de Libreville, Akanda protège l'estuaire du Gabon avec ses vastes mangroves, ses herbiers marins et ses plages. Un poumon vert à deux pas de la capitale, refuge pour des milliers d'oiseaux migrateurs.",
     histoire: "L'estuaire du Gabon est habité depuis des millénaires par les peuples Mpongwé, maitres des eaux et navigateurs experts. Les mangroves d'Akanda furent menacées par l'urbanisation galopante de Libreville dans les années 1990. Classé en 2002 et site Ramsar en 2009, Akanda est aujourd'hui une vitrine de l'écotourisme périurbain.",
@@ -236,7 +237,7 @@ const PARKS = [
     area: '1 200',
     status: 'Biodiversité endémique NW',
     accent: '#1B4332',
-    emoji: '💎',
+    icon: 'gem',
     featured: false,
     shortDesc: "Les Monts de Cristal dominent la région de Libreville et protègent les sources de la plupart des rivières alimentant la capitale. Forêts d'altitude, chutes d'eau spectaculaires et endémisme remarquable.",
     histoire: "Les Monts de Cristal (800–900 m) doivent leur nom aux roches quartzites qui étincellent au soleil. Habités par les peuples Fang et Kota, ils ont longtemps été des lieux de cultes ancestraux. Classés en 2002, ils protègent des forêts d'altitude irremplaçables et les bassins versants qui alimentent Libreville en eau potable.",
@@ -353,7 +354,7 @@ function ParkFeatured({ park, index }) {
         <div className="park-img-wrap">
           <div className="park-img-placeholder"
                style={{ background:`linear-gradient(135deg, ${park.accent}22 0%, #060e09 100%)` }}>
-            <span style={{ fontSize:'5rem' }}>{park.emoji}</span>
+            <Icon name={park.icon} size={88} strokeWidth={0.8} style={{ color: park.accent, opacity: .8 }}/>
           </div>
           <div className="park-img-overlay"/>
           <div className="park-img-badge">{park.status}</div>

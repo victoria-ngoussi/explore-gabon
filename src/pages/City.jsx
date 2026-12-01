@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './City.css';
 
@@ -34,20 +35,20 @@ const CITIES = {
       { val: '25°C', lbl: 'température moyenne' },
     ],
     poi: [
-      { icon: '🏛️', name: 'Musée National des Arts et Traditions', text: "Incontournable pour comprendre les cultures gabonaises. Collections de masques Punu et Fang, sculptures byeri et objets rituels. Situé au cœur de Libreville.", tag: 'Culture' },
-      { icon: '⛪', name: 'Cathédrale Saint-Michel', text: "Joyau architectural de Libreville, construite en 1907 avec des colonnes en bois d'okoumé sculptées. L'une des plus belles cathédrales d'Afrique centrale.", tag: 'Architecture' },
-      { icon: '🌊', name: 'Plage de Sablière', text: "La plage urbaine la plus animée de Libreville. Idéale pour un coucher de soleil sur l'Atlantique. Nombreux restaurants de poissons frais sur la promenade.", tag: 'Détente' },
-      { icon: '⛵', name: 'Pointe-Denis', text: "En face de Libreville, accessible en 20 minutes de pirogue. Plage de sable blanc préservée, eaux turquoise, tortues marines et mangroves du Parc Pongara.", tag: 'Nature' },
-      { icon: '🛒', name: 'Grand Marché du Mont-Bouët', text: "Le plus grand marché de Libreville — couleurs, odeurs et vie locale authentique. Tissus, épices, artisanat, fruits exotiques. L'âme populaire de la capitale.", tag: 'Vie locale' },
-      { icon: '🌿', name: 'Monts de Cristal', text: "À 1h30 de Libreville, ce parc national protège des forêts d'altitude spectaculaires. Randonnées guidées, chutes d'eau, observation des mandrilles.", tag: 'Aventure' },
+      { icon: 'landmark', name: 'Musée National des Arts et Traditions', text: "Incontournable pour comprendre les cultures gabonaises. Collections de masques Punu et Fang, sculptures byeri et objets rituels. Situé au cœur de Libreville.", tag: 'Culture' },
+      { icon: 'church', name: 'Cathédrale Saint-Michel', text: "Joyau architectural de Libreville, construite en 1907 avec des colonnes en bois d'okoumé sculptées. L'une des plus belles cathédrales d'Afrique centrale.", tag: 'Architecture' },
+      { icon: 'waves', name: 'Plage de Sablière', text: "La plage urbaine la plus animée de Libreville. Idéale pour un coucher de soleil sur l'Atlantique. Nombreux restaurants de poissons frais sur la promenade.", tag: 'Détente' },
+      { icon: 'boat', name: 'Pointe-Denis', text: "En face de Libreville, accessible en 20 minutes de pirogue. Plage de sable blanc préservée, eaux turquoise, tortues marines et mangroves du Parc Pongara.", tag: 'Nature' },
+      { icon: 'cart', name: 'Grand Marché du Mont-Bouët', text: "Le plus grand marché de Libreville — couleurs, odeurs et vie locale authentique. Tissus, épices, artisanat, fruits exotiques. L'âme populaire de la capitale.", tag: 'Vie locale' },
+      { icon: 'leaf', name: 'Monts de Cristal', text: "À 1h30 de Libreville, ce parc national protège des forêts d'altitude spectaculaires. Randonnées guidées, chutes d'eau, observation des mandrilles.", tag: 'Aventure' },
     ],
     practical: [
-      { icon: '✈️', title: 'Aéroport', text: "Aéroport International Léon Mba — vols directs depuis Paris (7h), Istanbul, Casablanca. Situé à 15 min du centre-ville en taxi." },
-      { icon: '🚕', title: 'Transport', text: "Taxis collectifs (clando) et VTC disponibles. Pas de métro ni de bus organisé. Prévoir 15-30 min pour traverser la ville selon le trafic." },
-      { icon: '🏨', title: 'Hébergement', text: "Du Radisson Blu (5★ vue mer) aux hôtels boutiques du centre. Compter 80-250€/nuit selon standing. Réservez à l'avance en haute saison." },
-      { icon: '🍽️', title: 'Gastronomie', text: "Spécialités locales : poulet nyembwe (sauce palme), banane plantain, poisson braisé. Nombreux restaurants libanais, français et africains." },
-      { icon: '💡', title: 'Électricité', text: "220V — prises de type C et E (standard européen). Coupures d'électricité occasionnelles. Batterie externe recommandée." },
-      { icon: '🌐', title: 'Internet', text: "WiFi disponible dans les hôtels et restaurants. SIM locale (Airtel, Moov) avec 4G en ville. Couverture excellente dans Libreville." },
+      { icon: 'plane', title: 'Aéroport', text: "Aéroport International Léon Mba — vols directs depuis Paris (7h), Istanbul, Casablanca. Situé à 15 min du centre-ville en taxi." },
+      { icon: 'taxi', title: 'Transport', text: "Taxis collectifs (clando) et VTC disponibles. Pas de métro ni de bus organisé. Prévoir 15-30 min pour traverser la ville selon le trafic." },
+      { icon: 'hotel', title: 'Hébergement', text: "Du Radisson Blu (5★ vue mer) aux hôtels boutiques du centre. Compter 80-250€/nuit selon standing. Réservez à l'avance en haute saison." },
+      { icon: 'food', title: 'Gastronomie', text: "Spécialités locales : poulet nyembwe (sauce palme), banane plantain, poisson braisé. Nombreux restaurants libanais, français et africains." },
+      { icon: 'lightbulb', title: 'Électricité', text: "220V — prises de type C et E (standard européen). Coupures d'électricité occasionnelles. Batterie externe recommandée." },
+      { icon: 'globe', title: 'Internet', text: "WiFi disponible dans les hôtels et restaurants. SIM locale (Airtel, Moov) avec 4G en ville. Couverture excellente dans Libreville." },
     ],
   },
 
@@ -67,20 +68,20 @@ const CITIES = {
       { val: '26°C', lbl: 'température moyenne' },
     ],
     poi: [
-      { icon: '🐋', name: 'Whale Watching', text: "De juin à octobre, des centaines de baleines à bosse migrent au large de Port-Gentil. Excursions en bateau depuis le port pour observer ces géants de l'Atlantique.", tag: 'Nature' },
-      { icon: '🌊', name: 'Parc National de Loango', text: "À 2h en bateau, le légendaire 'Éden africain' où éléphants et buffles se promènent sur la plage. L'une des expériences naturelles les plus uniques au monde.", tag: 'Safari' },
-      { icon: '🐬', name: 'Delta de l\'Ogooué', text: "Labyrinthes de mangroves, lacs et bras de fleuve abritant lamantins, dauphins d'eau douce et oiseaux migrateurs. Exploration en pirogue traditionnelle.", tag: 'Écotourisme' },
-      { icon: '🏖️', name: 'Plages de Mandji', text: "L'île de Mandji sur laquelle est construite Port-Gentil offre des plages sauvages peu fréquentées, parfaites pour la pêche sportive et la détente.", tag: 'Détente' },
-      { icon: '🛢️', name: 'Musée du Pétrole', text: "Retrace l'histoire de l'industrie pétrolière gabonaise depuis les premières découvertes en 1956. Exposition technique et historique sur l'or noir qui a transformé le pays.", tag: 'Culture' },
-      { icon: '🐢', name: 'Nurserie de Tortues', text: "Programme de protection des tortues marines sur les plages de l'île. Observation nocturne de la ponte (novembre-mars) avec les éco-gardes.", tag: 'Conservation' },
+      { icon: 'waves', name: 'Whale Watching', text: "De juin à octobre, des centaines de baleines à bosse migrent au large de Port-Gentil. Excursions en bateau depuis le port pour observer ces géants de l'Atlantique.", tag: 'Nature' },
+      { icon: 'waves', name: 'Parc National de Loango', text: "À 2h en bateau, le légendaire 'Éden africain' où éléphants et buffles se promènent sur la plage. L'une des expériences naturelles les plus uniques au monde.", tag: 'Safari' },
+      { icon: 'fish', name: 'Delta de l\'Ogooué', text: "Labyrinthes de mangroves, lacs et bras de fleuve abritant lamantins, dauphins d'eau douce et oiseaux migrateurs. Exploration en pirogue traditionnelle.", tag: 'Écotourisme' },
+      { icon: 'palm', name: 'Plages de Mandji', text: "L'île de Mandji sur laquelle est construite Port-Gentil offre des plages sauvages peu fréquentées, parfaites pour la pêche sportive et la détente.", tag: 'Détente' },
+      { icon: 'fuel', name: 'Musée du Pétrole', text: "Retrace l'histoire de l'industrie pétrolière gabonaise depuis les premières découvertes en 1956. Exposition technique et historique sur l'or noir qui a transformé le pays.", tag: 'Culture' },
+      { icon: 'turtle', name: 'Nurserie de Tortues', text: "Programme de protection des tortues marines sur les plages de l'île. Observation nocturne de la ponte (novembre-mars) avec les éco-gardes.", tag: 'Conservation' },
     ],
     practical: [
-      { icon: '✈️', title: 'Accès', text: "Vol depuis Libreville (35 min, ~80€) ou bateau (4h depuis l'embarcadère de Libreville). Aucune route terrestre — l'île est isolée." },
-      { icon: '🚕', title: 'Transport', text: "Taxis et motos-taxis sur l'île. Petite superficie — la plupart des déplacements sont courts. Location de vélo possible." },
-      { icon: '🏨', title: 'Hébergement', text: "Hôtels pour cadres pétroliers de standing international. Quelques guesthouses plus abordables. Réservation indispensable — ville très fréquentée par les expatriés." },
-      { icon: '🍽️', title: 'Gastronomie', text: "Spécialités de poissons et fruits de mer exceptionnels. Bar capitaine grillé, crevettes géantes de l'Ogooué. Restaurants de standing liés à l'industrie pétrolière." },
-      { icon: '🌊', title: 'Activités nautiques', text: "Pêche sportive, plongée, kayak de mer, excursions baleine. Port-Gentil est la capitale des sports nautiques du Gabon." },
-      { icon: '💼', title: 'Économie locale', text: "Ville très tournée vers l'expatriation et le business pétrolier. Niveau de vie élevé. Présence de Total, Shell, et autres majors pétrolières internationales." },
+      { icon: 'plane', title: 'Accès', text: "Vol depuis Libreville (35 min, ~80€) ou bateau (4h depuis l'embarcadère de Libreville). Aucune route terrestre — l'île est isolée." },
+      { icon: 'taxi', title: 'Transport', text: "Taxis et motos-taxis sur l'île. Petite superficie — la plupart des déplacements sont courts. Location de vélo possible." },
+      { icon: 'hotel', title: 'Hébergement', text: "Hôtels pour cadres pétroliers de standing international. Quelques guesthouses plus abordables. Réservation indispensable — ville très fréquentée par les expatriés." },
+      { icon: 'food', title: 'Gastronomie', text: "Spécialités de poissons et fruits de mer exceptionnels. Bar capitaine grillé, crevettes géantes de l'Ogooué. Restaurants de standing liés à l'industrie pétrolière." },
+      { icon: 'waves', title: 'Activités nautiques', text: "Pêche sportive, plongée, kayak de mer, excursions baleine. Port-Gentil est la capitale des sports nautiques du Gabon." },
+      { icon: 'briefcase', title: 'Économie locale', text: "Ville très tournée vers l'expatriation et le business pétrolier. Niveau de vie élevé. Présence de Total, Shell, et autres majors pétrolières internationales." },
     ],
   },
 };
@@ -103,20 +104,20 @@ const CITIES_FALLBACK = {
       { val: '650 km', lbl: 'de Libreville' },
     ],
     poi: [
-      { icon: '🚂', name: 'Gare du Transgabonais', text: "Terminus du mythique chemin de fer qui traverse le Gabon d'ouest en est sur 650 km. Départ quotidien vers Libreville — une aventure ferroviaire à travers la forêt.", tag: 'Transport' },
-      { icon: '⛏️', name: 'Mines de Moanda', text: "À 40 km de Franceville, les mines de Comilog produisent 4 millions de tonnes de manganèse par an. Visite guidée possible sur réservation.", tag: 'Industrie' },
-      { icon: '🦁', name: 'Parc des Plateaux Batéké', text: "Unique parc de savane du Gabon, il abrite le programme de réintroduction du lion. Paysages de prairies et forêts galeries spectaculaires.", tag: 'Nature' },
-      { icon: '💧', name: 'Chutes de la Léconi', text: "Magnifiques chutes d'eau dans un canyon de grès rouge, à 2h de Franceville. Randonnée et baignade dans un cadre naturel exceptionnel.", tag: 'Aventure' },
-      { icon: '🏟️', name: 'Complexe sportif', text: "Franceville abrite l'un des plus beaux complexes sportifs d'Afrique centrale, construit pour la CAN 2012. Stade de 20 000 places en pleine nature.", tag: 'Sport' },
-      { icon: '🔬', name: 'Centre CIRMF', text: "Centre International de Recherches Médicales de Franceville — référence mondiale pour l'étude des maladies tropicales et des primates.", tag: 'Science' },
+      { icon: 'train', name: 'Gare du Transgabonais', text: "Terminus du mythique chemin de fer qui traverse le Gabon d'ouest en est sur 650 km. Départ quotidien vers Libreville — une aventure ferroviaire à travers la forêt.", tag: 'Transport' },
+      { icon: 'pickaxe', name: 'Mines de Moanda', text: "À 40 km de Franceville, les mines de Comilog produisent 4 millions de tonnes de manganèse par an. Visite guidée possible sur réservation.", tag: 'Industrie' },
+      { icon: 'paw', name: 'Parc des Plateaux Batéké', text: "Unique parc de savane du Gabon, il abrite le programme de réintroduction du lion. Paysages de prairies et forêts galeries spectaculaires.", tag: 'Nature' },
+      { icon: 'droplets', name: 'Chutes de la Léconi', text: "Magnifiques chutes d'eau dans un canyon de grès rouge, à 2h de Franceville. Randonnée et baignade dans un cadre naturel exceptionnel.", tag: 'Aventure' },
+      { icon: 'trophy', name: 'Complexe sportif', text: "Franceville abrite l'un des plus beaux complexes sportifs d'Afrique centrale, construit pour la CAN 2012. Stade de 20 000 places en pleine nature.", tag: 'Sport' },
+      { icon: 'microscope', name: 'Centre CIRMF', text: "Centre International de Recherches Médicales de Franceville — référence mondiale pour l'étude des maladies tropicales et des primates.", tag: 'Science' },
     ],
     practical: [
-      { icon: '✈️', title: 'Accès', text: "Vol depuis Libreville (1h15) ou train Transgabonais (12h, expérience unique à travers la forêt gabonaise). Route nationale possible en 4x4." },
-      { icon: '🏨', title: 'Hébergement', text: "Hôtels de standing moyen à bon. L'Hôtel Mikongo est la référence locale. Guesthouses disponibles pour les petits budgets." },
-      { icon: '🍽️', title: 'Gastronomie', text: "Cuisine locale authentique — nyembwe, viande de brousse légale (antilope élevée), plantain. Marché central très animé le matin." },
-      { icon: '🌡️', title: 'Climat', text: "Climat plus sec que Libreville grâce à l'altitude des plateaux. Températures agréables (20-28°C). Idéal de juin à septembre." },
-      { icon: '💰', title: 'Économie', text: "Ville marquée par l'industrie minière. Niveau de vie correct. Présence importante d'expatriés travaillant pour Comilog/Eramet." },
-      { icon: '🌿', title: 'Nature', text: "Accès facilité au Parc des Plateaux Batéké — seul parc de savane du Gabon avec son programme unique de réintroduction du lion." },
+      { icon: 'plane', title: 'Accès', text: "Vol depuis Libreville (1h15) ou train Transgabonais (12h, expérience unique à travers la forêt gabonaise). Route nationale possible en 4x4." },
+      { icon: 'hotel', title: 'Hébergement', text: "Hôtels de standing moyen à bon. L'Hôtel Mikongo est la référence locale. Guesthouses disponibles pour les petits budgets." },
+      { icon: 'food', title: 'Gastronomie', text: "Cuisine locale authentique — nyembwe, viande de brousse légale (antilope élevée), plantain. Marché central très animé le matin." },
+      { icon: 'thermometer', title: 'Climat', text: "Climat plus sec que Libreville grâce à l'altitude des plateaux. Températures agréables (20-28°C). Idéal de juin à septembre." },
+      { icon: 'wallet', title: 'Économie', text: "Ville marquée par l'industrie minière. Niveau de vie correct. Présence importante d'expatriés travaillant pour Comilog/Eramet." },
+      { icon: 'leaf', title: 'Nature', text: "Accès facilité au Parc des Plateaux Batéké — seul parc de savane du Gabon avec son programme unique de réintroduction du lion." },
     ],
   },
   lambarene: {
@@ -135,20 +136,20 @@ const CITIES_FALLBACK = {
       { val: '0°', lbl: 'sur l\'équateur' },
     ],
     poi: [
-      { icon: '🏥', name: 'Hôpital Albert Schweitzer', text: "Site historique mondial — l'hôpital fondé en 1913 est toujours en activité. Musée dédié à la vie de Schweitzer, prix Nobel de la Paix. Visite guidée quotidienne.", tag: 'Patrimoine' },
-      { icon: '🚣', name: 'Croisière sur l\'Ogooué', text: "Naviguer sur l'Ogooué en pirogue traditionnelle — la voie historique de découverte du Gabon. Observation des hippopotames, crocodiles et oiseaux aquatiques.", tag: 'Nature' },
-      { icon: '🐊', name: 'Lacs et lagunes', text: "Le Lac Evaro et le Lac Oguemoué, zones humides d'importance internationale, abritent des populations d'hippopotames, lamantins et crocodiles.", tag: 'Faune' },
-      { icon: '⛪', name: 'Mission catholique', text: "L'ancienne mission catholique de Lambaréné, fondée au XIXe siècle, est l'un des premiers établissements européens de la région. Architecture coloniale préservée.", tag: 'Histoire' },
-      { icon: '🌿', name: 'Forêt galerie', text: "Autour de Lambaréné, les forêts galeries qui bordent l'Ogooué abritent une faune exceptionnelle accessible à pied depuis la ville.", tag: 'Randonnée' },
-      { icon: '🎣', name: 'Pêche traditionnelle', text: "Lambaréné est réputée pour sa pêche au capitaine du Nil et au tilapia. Initiation à la pêche en pirogue avec les pêcheurs locaux.", tag: 'Culture' },
+      { icon: 'hospital', name: 'Hôpital Albert Schweitzer', text: "Site historique mondial — l'hôpital fondé en 1913 est toujours en activité. Musée dédié à la vie de Schweitzer, prix Nobel de la Paix. Visite guidée quotidienne.", tag: 'Patrimoine' },
+      { icon: 'boat', name: 'Croisière sur l\'Ogooué', text: "Naviguer sur l'Ogooué en pirogue traditionnelle — la voie historique de découverte du Gabon. Observation des hippopotames, crocodiles et oiseaux aquatiques.", tag: 'Nature' },
+      { icon: 'paw', name: 'Lacs et lagunes', text: "Le Lac Evaro et le Lac Oguemoué, zones humides d'importance internationale, abritent des populations d'hippopotames, lamantins et crocodiles.", tag: 'Faune' },
+      { icon: 'church', name: 'Mission catholique', text: "L'ancienne mission catholique de Lambaréné, fondée au XIXe siècle, est l'un des premiers établissements européens de la région. Architecture coloniale préservée.", tag: 'Histoire' },
+      { icon: 'leaf', name: 'Forêt galerie', text: "Autour de Lambaréné, les forêts galeries qui bordent l'Ogooué abritent une faune exceptionnelle accessible à pied depuis la ville.", tag: 'Randonnée' },
+      { icon: 'fish', name: 'Pêche traditionnelle', text: "Lambaréné est réputée pour sa pêche au capitaine du Nil et au tilapia. Initiation à la pêche en pirogue avec les pêcheurs locaux.", tag: 'Culture' },
     ],
     practical: [
-      { icon: '✈️', title: 'Accès', text: "Route nationale N1 depuis Libreville (270 km, 3h). Vol possible via petit avion. Accès fluvial depuis Port-Gentil par l'Ogooué." },
-      { icon: '🏨', title: 'Hébergement', text: "Hôtel Schweitzer en face du célèbre hôpital. Quelques guesthouses confortables. Ambiance calme et authentique très éloignée du tourisme de masse." },
-      { icon: '🍽️', title: 'Gastronomie', text: "Poissons frais de l'Ogooué — capitaine, tilapia, silure. Cuisine sur feu de bois dans les maquis locaux. Banane plantain omniprésente." },
-      { icon: '🌊', title: 'Fleuve Ogooué', text: "L'Ogooué est la vie de Lambaréné. Croisières, pêche, observation de la faune aquatique. Ne manquez pas le coucher de soleil sur le fleuve." },
-      { icon: '🌡️', title: 'Climat', text: "Chaud et humide toute l'année — Lambaréné est sur l'équateur. Températures 24-30°C. Pluies fréquentes. Meilleure période : juillet-août." },
-      { icon: '📷', title: 'Photographie', text: "Ville idéale pour la photographie documentaire — vie fluviale, pirogues, marchés, architecture coloniale et hôpital historique." },
+      { icon: 'plane', title: 'Accès', text: "Route nationale N1 depuis Libreville (270 km, 3h). Vol possible via petit avion. Accès fluvial depuis Port-Gentil par l'Ogooué." },
+      { icon: 'hotel', title: 'Hébergement', text: "Hôtel Schweitzer en face du célèbre hôpital. Quelques guesthouses confortables. Ambiance calme et authentique très éloignée du tourisme de masse." },
+      { icon: 'food', title: 'Gastronomie', text: "Poissons frais de l'Ogooué — capitaine, tilapia, silure. Cuisine sur feu de bois dans les maquis locaux. Banane plantain omniprésente." },
+      { icon: 'waves', title: 'Fleuve Ogooué', text: "L'Ogooué est la vie de Lambaréné. Croisières, pêche, observation de la faune aquatique. Ne manquez pas le coucher de soleil sur le fleuve." },
+      { icon: 'thermometer', title: 'Climat', text: "Chaud et humide toute l'année — Lambaréné est sur l'équateur. Températures 24-30°C. Pluies fréquentes. Meilleure période : juillet-août." },
+      { icon: 'camera', title: 'Photographie', text: "Ville idéale pour la photographie documentaire — vie fluviale, pirogues, marchés, architecture coloniale et hôpital historique." },
     ],
   },
 };
@@ -396,7 +397,7 @@ export default function City() {
                   viewport={{ once:true, amount:.15 }}
                   transition={{ duration:.7, delay:i*.08, ease:[.22,.6,.36,1] }}
                 >
-                  <span className="city-poi-icon">{p.icon}</span>
+                  <span className="city-poi-icon"><Icon name={p.icon}/></span>
                   <div className="city-poi-name">{p.name}</div>
                   <p className="city-poi-text">{p.text}</p>
                   <span className="city-poi-tag">{p.tag}</span>
@@ -423,7 +424,7 @@ export default function City() {
                   viewport={{ once:true, amount:.15 }}
                   transition={{ duration:.7, delay:i*.07, ease:[.22,.6,.36,1] }}
                 >
-                  <div className="city-practical-icon">{p.icon}</div>
+                  <div className="city-practical-icon"><Icon name={p.icon}/></div>
                   <div>
                     <div className="city-practical-title">{p.title}</div>
                     <p className="city-practical-text">{p.text}</p>

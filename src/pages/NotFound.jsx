@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './NotFound.css';
 
@@ -44,7 +45,7 @@ export default function NotFound() {
           {/* Boussole animée */}
           <div className="nf-compass">
             <div className="nf-compass-inner">
-              <span className="nf-compass-needle">🧭</span>
+              <span className="nf-compass-needle"><Icon name="compass" strokeWidth={1}/></span>
             </div>
           </div>
 

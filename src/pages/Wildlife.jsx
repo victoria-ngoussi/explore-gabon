@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './Wildlife.css';
 
@@ -186,12 +187,12 @@ const COMPACT_ANIMALS = [
 ];
 
 const EDU_CARDS = [
-  { icon:'🌿', title:'85% de forêt intacte', text:"Le Gabon possède l'une des couvertures forestières les plus préservées du monde. Cette forêt équatoriale millénaire abrite une biodiversité sans équivalent." },
-  { icon:'👥', title:'Faible densité humaine', text:"2,3 millions d'habitants pour 268 000 km² — le Gabon est l'un des pays les moins densément peuplés d'Afrique, préservant d'immenses espaces vierges." },
-  { icon:'⚖️', title:'Lois de protection', text:"Depuis 2002, la chasse commerciale est interdite. Les éco-gardes veillent 24h/24 sur 29 000 km² de parcs nationaux." },
-  { icon:'🔬', title:'Recherche internationale', text:"Smithsonian, CNRS, Max Planck — des stations de recherche du monde entier étudient la faune gabonaise depuis des décennies." },
-  { icon:'🌊', title:'855 km de côtes', text:"Des côtes atlantiques parmi les moins perturbées d'Afrique, offrant un refuge exceptionnel aux espèces marines migratrices." },
-  { icon:'🤝', title:'Savoirs ancestraux', text:"Les peuples Baka, Fang, Punu et Mpongwé entretiennent depuis des millénaires un rapport de respect profond avec la forêt et ses animaux." },
+  { icon:'leaf', title:'85% de forêt intacte', text:"Le Gabon possède l'une des couvertures forestières les plus préservées du monde. Cette forêt équatoriale millénaire abrite une biodiversité sans équivalent." },
+  { icon:'users', title:'Faible densité humaine', text:"2,3 millions d'habitants pour 268 000 km² — le Gabon est l'un des pays les moins densément peuplés d'Afrique, préservant d'immenses espaces vierges." },
+  { icon:'scale', title:'Lois de protection', text:"Depuis 2002, la chasse commerciale est interdite. Les éco-gardes veillent 24h/24 sur 29 000 km² de parcs nationaux." },
+  { icon:'microscope', title:'Recherche internationale', text:"Smithsonian, CNRS, Max Planck — des stations de recherche du monde entier étudient la faune gabonaise depuis des décennies." },
+  { icon:'waves', title:'855 km de côtes', text:"Des côtes atlantiques parmi les moins perturbées d'Afrique, offrant un refuge exceptionnel aux espèces marines migratrices." },
+  { icon:'handshake', title:'Savoirs ancestraux', text:"Les peuples Baka, Fang, Punu et Mpongwé entretiennent depuis des millénaires un rapport de respect profond avec la forêt et ses animaux." },
 ];
 
 const ALL_FILTERS = [
@@ -540,7 +541,7 @@ export default function Wildlife() {
                     <div className="wl-big-name">{animal.name}</div>
                     <div className="wl-big-sci">{animal.sci}</div>
                     <div className="wl-big-desc">{animal.desc}</div>
-                    <div className="wl-big-loc">📍 {animal.loc}</div>
+                    <div className="wl-big-loc"><Icon name="pin" className="icon-inline"/>{animal.loc}</div>
                   </div>
                 </motion.div>
               ))}
@@ -575,8 +576,8 @@ export default function Wildlife() {
                     <div className="wl-medium-desc">{animal.desc}</div>
                     <div className="wl-medium-tags">
                       <span className="wl-tag-sm">⏱ {animal.actif}</span>
-                      <span className="wl-tag-sm">🍃 {animal.regime}</span>
-                      <span className="wl-tag-sm">📍 {animal.loc.split(',')[0]}</span>
+                      <span className="wl-tag-sm"><Icon name="leaf" className="icon-inline"/>{animal.regime}</span>
+                      <span className="wl-tag-sm"><Icon name="pin" className="icon-inline"/>{animal.loc.split(',')[0]}</span>
                     </div>
                     {animal.anecdote && (
                       <p style={{
@@ -585,7 +586,7 @@ export default function Wildlife() {
                         lineHeight:1.65, borderLeft:'2px solid rgba(212,175,55,.25)',
                         paddingLeft:10, marginBottom:14,
                       }}>
-                        💡 {animal.anecdote}
+                        <Icon name="lightbulb" className="icon-inline"/>{animal.anecdote}
                       </p>
                     )}
                     <ConsBar
@@ -636,7 +637,7 @@ export default function Wildlife() {
                       <div className="wl-compact-name">{animal.name}</div>
                       <div className="wl-compact-sci">{animal.sci}</div>
                       <div className="wl-compact-desc">{animal.desc}</div>
-                      <div className="wl-compact-anecdote">💡 {animal.anecdote}</div>
+                      <div className="wl-compact-anecdote"><Icon name="lightbulb" className="icon-inline"/>{animal.anecdote}</div>
                       <ConsBar
                         pct={animal.statusPct}
                         color={animal.statusColor}
@@ -672,7 +673,7 @@ export default function Wildlife() {
                   viewport={{ once:true, amount:.15 }}
                   transition={{ duration:.7, delay:i*.08 }}
                 >
-                  <span className="wl-edu-icon">{e.icon}</span>
+                  <span className="wl-edu-icon"><Icon name={e.icon}/></span>
                   <div className="wl-edu-title">{e.title}</div>
                   <p className="wl-edu-text">{e.text}</p>
                 </motion.div>

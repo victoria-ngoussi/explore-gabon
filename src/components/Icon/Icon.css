@@ -1,0 +1,14 @@
+/* Les icônes prennent la taille de la police du conteneur (1em)
+   et la couleur or de la palette, sauf si le conteneur en impose une. */
+.icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+  color: var(--gold-soft);
+}
+
+/* Icône placée devant un texte (lieu, régime, anecdote…) */
+.icon-inline {
+  margin-right: 0.45em;
+  color: var(--lagoon);
+}

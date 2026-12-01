@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import '../styles/global.css';
 import './Travel.css';
 
@@ -75,7 +76,7 @@ const VACCINES = [
 const SEASONS = [
   {
     type: 'dry',
-    icon: '☀️',
+    icon: 'sun',
     name: 'Grande saison sèche',
     months: 'Juin — Septembre',
     text: "La meilleure période pour visiter. Pistes praticables, faune concentrée autour des points d'eau, baleines à bosse à Loango. Températures plus fraîches (22-26°C).",
@@ -83,7 +84,7 @@ const SEASONS = [
   },
   {
     type: 'rain',
-    icon: '🌧️',
+    icon: 'rain',
     name: 'Grande saison des pluies',
     months: 'Octobre — Décembre',
     text: "Pluies abondantes et fréquentes. Pistes difficiles. Forêt luxuriante. Période idéale pour observer les tortues luth à Mayumba (novembre–mars).",
@@ -91,7 +92,7 @@ const SEASONS = [
   },
   {
     type: 'dry',
-    icon: '🌤️',
+    icon: 'cloud-sun',
     name: 'Petite saison sèche',
     months: 'Janvier — Février',
     text: "Courte période sèche. Agréable pour visiter. Tortues luth encore présentes à Mayumba. Températures élevées mais humidité moindre.",
@@ -99,7 +100,7 @@ const SEASONS = [
   },
   {
     type: 'rain',
-    icon: '⛈️',
+    icon: 'storm',
     name: 'Petite saison des pluies',
     months: 'Mars — Mai',
     text: "Pluies modérées alternant avec des éclaircies. Végétation verdoyante. Bonnes conditions pour les gorilles dans les parcs forestiers.",
@@ -109,55 +110,55 @@ const SEASONS = [
 
 const PRACTICAL = [
   {
-    icon: '✈️',
+    icon: 'plane',
     title: 'Vols & Accès',
     text: "Vols directs depuis Paris-CDG (Air France, 7h), Istanbul (Turkish Airlines), Casablanca (Royal Air Maroc), Addis-Abeba (Ethiopian Airlines). L'aéroport international Léon Mba de Libreville est le principal point d'entrée.",
     highlight: 'Depuis Paris : ~7h de vol',
   },
   {
-    icon: '📋',
+    icon: 'clipboard',
     title: 'Visa',
     text: "Un visa est obligatoire pour la plupart des nationalités. E-visa disponible sur le portail officiel gabonais (evisa.gouv.ga). Il peut aussi être obtenu à l'arrivée à Libreville. Délai de traitement : 3-5 jours ouvrés.",
     highlight: 'E-visa : evisa.gouv.ga',
   },
   {
-    icon: '💵',
+    icon: 'banknote',
     title: 'Monnaie & Budget',
     text: "Monnaie : Franc CFA d'Afrique centrale (XAF). 1€ ≈ 655 XAF (taux fixe). Les distributeurs ATM sont disponibles à Libreville et dans les grandes villes. Emportez du cash pour les zones rurales et les parcs.",
     highlight: '1€ = 655 XAF',
   },
   {
-    icon: '📱',
+    icon: 'phone',
     title: 'Téléphone & Internet',
     text: "Trois opérateurs principaux : Airtel, Moov et Gabon Télécom. Achetez une carte SIM locale à l'aéroport (quelques euros). La 4G est disponible à Libreville. La couverture est faible dans les zones forestières.",
     highlight: 'SIM locale recommandée',
   },
   {
-    icon: '🌡️',
+    icon: 'thermometer',
     title: 'Santé sur place',
     text: "Clinique El Rapha et Hôpital de l'Amitié Sino-Gabonaise à Libreville sont les meilleures structures. Emportez une trousse de premiers secours complète. L'eau du robinet n'est pas potable — buvez de l'eau en bouteille.",
     highlight: 'Eau en bouteille obligatoire',
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Sécurité',
     text: "Le Gabon est l'un des pays les plus stables d'Afrique centrale. La criminalité touristique est faible. Restez vigilant à Libreville la nuit. Dans les parcs, suivez toujours les instructions des éco-gardes certifiés.",
     highlight: 'Pays stable — risque faible',
   },
   {
-    icon: '🧴',
+    icon: 'spray',
     title: 'Antipaludéen',
     text: "Le paludisme est présent dans tout le Gabon, toute l'année. Une prophylaxie antipaludéenne est FORTEMENT recommandée (Malarone, Doxycycline ou Lariam selon avis médical). À débuter avant le départ et poursuivre après.",
     highlight: 'Commencer avant le départ',
   },
   {
-    icon: '🩺',
+    icon: 'stethoscope',
     title: 'Assurance voyage',
     text: "Une assurance voyage avec rapatriement médical est INDISPENSABLE. Vérifiez qu'elle couvre les activités en forêt, la plongée et les safaris si vous les pratiquez. Conservez les numéros d'urgence sur vous.",
     highlight: 'Rapatriement médical inclus',
   },
   {
-    icon: '🌿',
+    icon: 'leaf',
     title: 'Alimentation',
     text: "Évitez les glaçons, les crudités lavées à l'eau du robinet et la viande de brousse (illégale). Les restaurants de Libreville sont généralement sûrs. En forêt, consommez uniquement des aliments cuits ou des fruits que vous épluchez vous-même.",
     highlight: 'Fruits à éplucher soi-même',
@@ -166,7 +167,7 @@ const PRACTICAL = [
 
 const CHECKLIST_GROUPS = [
   {
-    icon: '📄',
+    icon: 'document',
     title: 'Documents',
     items: [
       'Passeport valide 6 mois après le retour',
@@ -180,7 +181,7 @@ const CHECKLIST_GROUPS = [
     ],
   },
   {
-    icon: '💊',
+    icon: 'pill',
     title: 'Santé & Médicaments',
     items: [
       'Antipaludéen (commencé avant le départ)',
@@ -194,7 +195,7 @@ const CHECKLIST_GROUPS = [
     ],
   },
   {
-    icon: '🎒',
+    icon: 'backpack',
     title: 'Équipement forêt',
     items: [
       'Vêtements légers manches longues (anti-moustiques)',
@@ -208,7 +209,7 @@ const CHECKLIST_GROUPS = [
     ],
   },
   {
-    icon: '💰',
+    icon: 'wallet',
     title: 'Argent & Pratique',
     items: [
       'Espèces en XAF ou euros (à changer sur place)',
@@ -224,25 +225,25 @@ const CHECKLIST_GROUPS = [
 
 const EMERGENCIES = [
   {
-    icon: '🚑',
+    icon: 'ambulance',
     title: 'SAMU Gabon',
     number: '1300',
     desc: 'Service d\'aide médicale urgente. Disponible 24h/24 à Libreville.',
   },
   {
-    icon: '🚒',
+    icon: 'flame',
     title: 'Pompiers',
     number: '18',
     desc: 'Secours incendie et assistance urgente sur tout le territoire.',
   },
   {
-    icon: '🚔',
+    icon: 'siren',
     title: 'Police nationale',
     number: '1730',
     desc: 'Police secours. Numéro d\'urgence national.',
   },
   {
-    icon: '🏥',
+    icon: 'hospital',
     title: 'Clinique El Rapha',
     number: '+241 011 72 11 42',
     desc: 'Meilleure clinique privée de Libreville. Personnel francophone.',
@@ -254,7 +255,7 @@ const EMERGENCIES = [
     desc: 'Pour les ressortissants français en situation d\'urgence.',
   },
   {
-    icon: '🌍',
+    icon: 'globe',
     title: 'Numéro d\'urgence européen',
     number: '+241 011 76 00 00',
     desc: 'Consulat pour les ressortissants UE sans représentation au Gabon.',
@@ -281,7 +282,7 @@ function ChecklistGroup({ group }) {
   return (
     <div className="checklist-group">
       <div className="checklist-group-title">
-        <span className="checklist-group-icon">{group.icon}</span>
+        <span className="checklist-group-icon"><Icon name={group.icon}/></span>
         {group.title}
       </div>
       {group.items.map((item, i) => (
@@ -458,7 +459,7 @@ export default function Travel() {
 
             {/* Alerte paludisme */}
             <div className="malaria-alert reveal" style={{ marginTop:40 }}>
-              <span className="malaria-icon">🦟</span>
+              <span className="malaria-icon"><Icon name="bug"/></span>
               <div>
                 <div className="malaria-title">Paludisme — Risque élevé dans tout le Gabon</div>
                 <p className="malaria-text">
@@ -488,7 +489,7 @@ export default function Travel() {
               {SEASONS.map((s, i) => (
                 <div key={i} className={`season-card ${s.type} reveal`}
                      style={{ transitionDelay:`${i*.1}s` }}>
-                  <span className="season-icon">{s.icon}</span>
+                  <span className="season-icon"><Icon name={s.icon}/></span>
                   <div className="season-name">{s.name}</div>
                   <div className="season-months">{s.months}</div>
                   <p className="season-text">{s.text}</p>
@@ -542,7 +543,7 @@ export default function Travel() {
             <div className="practical-grid">
               {PRACTICAL.map((p, i) => (
                 <div key={i} className={`practical-card reveal reveal-d${(i%3)+1}`}>
-                  <span className="practical-icon">{p.icon}</span>
+                  <span className="practical-icon"><Icon name={p.icon}/></span>
                   <div className="practical-title">{p.title}</div>
                   <p className="practical-text">{p.text}</p>
                   <span className="practical-highlight">{p.highlight}</span>
@@ -583,7 +584,7 @@ export default function Travel() {
             <div className="emergency-grid">
               {EMERGENCIES.map((e, i) => (
                 <div key={i} className={`emergency-card reveal reveal-d${(i%2)+1}`}>
-                  <div className="emergency-icon">{e.icon}</div>
+                  <div className="emergency-icon"><Icon name={e.icon}/></div>
                   <div>
                     <div className="emergency-title">{e.title}</div>
                     <div className="emergency-number">{e.number}</div>

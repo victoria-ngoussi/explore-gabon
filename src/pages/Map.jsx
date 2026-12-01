@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import { PROVINCES_GEO, MAP_VIEWBOX } from '../data/gabonMap';
 import '../styles/global.css';
 import './Map.css';
@@ -313,7 +314,7 @@ export default function Map() {
           <div className="map-panel">
             {!selected ? (
               <div className="map-panel-empty">
-                <div className="map-panel-empty-icon">🗺</div>
+                <div className="map-panel-empty-icon"><Icon name="map" strokeWidth={1}/></div>
                 <p>Cliquez sur une province pour explorer ses détails, villes et parcs nationaux.</p>
               </div>
             ) : (

@@ -215,6 +215,12 @@ export default function MentionsLegales() {
                 publicitaire, ni outil de mesure d'audience, ni traceur tiers.
                 Aucun bandeau de consentement n'est donc nécessaire.
               </p>
+              <p className="ml-section-text">
+                Seule une information technique, sans donnée personnelle, est
+                gardée dans votre navigateur le temps de votre visite : le fait
+                que l'écran d'introduction a déjà été affiché. Elle disparaît
+                à la fermeture de l'onglet.
+              </p>
             </div>
 
             {/* 06 — Responsabilité */}

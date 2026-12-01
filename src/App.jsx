@@ -18,13 +18,24 @@ const Travel          = lazy(() => import('./pages/Travel'));
 const NotFound        = lazy(() => import('./pages/NotFound'));
 const MentionsLegales = lazy(() => import('./pages/MentionsLegales'));
 
+// L'écran d'intro n'est montré qu'une fois par session (onglet).
+const INTRO_KEY = 'explore-gabon:intro-seen';
+
+function introAlreadySeen() {
+  try { return sessionStorage.getItem(INTRO_KEY) === '1'; }
+  catch { return false; } // navigation privée stricte : on montre l'intro
+}
+
 export default function App() {
-  const [phase, setPhase] = useState('loading');
+  const [phase, setPhase] = useState(() => (introAlreadySeen() ? 'done' : 'loading'));
 
   useEffect(() => {
+    if (phase === 'done') return;
+    try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* ignoré */ }
     const t1 = setTimeout(() => setPhase('exiting'), 3800);
     const t2 = setTimeout(() => setPhase('done'),    4800);
     return () => { clearTimeout(t1); clearTimeout(t2); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

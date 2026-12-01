@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
+import gorillaImg  from '../assets/images/wildlife/gorilla2.webp';
+import elephantImg from '../assets/images/wildlife/elephant1.webp';
+import mandrillImg from '../assets/images/wildlife/mandrill1.webp';
+import whaleImg    from '../assets/images/wildlife/humpback_whale2.webp';
 import { PROVINCES_GEO } from '../data/gabonMap';
 import '../styles/global.css';
 import './Home.css';
@@ -149,28 +154,28 @@ function useReveal() {
 ───────────────────────────────────────────── */
 const WILDLIFE = [
   {
-    emoji: '🦍',
+    img: gorillaImg,
     label: 'Gorille de forêt',
     region: 'Lopé · Ivindo',
     desc: 'Le plus grand primate du monde vit ici à l\'état sauvage.',
     bg: 'linear-gradient(160deg, #1a3a28 0%, #0d1b1e 100%)',
   },
   {
-    emoji: '🐘',
+    img: elephantImg,
     label: 'Éléphant de forêt',
     region: 'Loango · Lopé',
     desc: 'Plus de 60 000 individus — la plus grande population d\'Afrique.',
     bg: 'linear-gradient(160deg, #1e3a2a 0%, #0d1b1e 100%)',
   },
   {
-    emoji: '🐒',
+    img: mandrillImg,
     label: 'Mandrill',
     region: 'Lopé · Minkébé',
     desc: 'Le plus coloré des primates, endémique au bassin du Congo.',
     bg: 'linear-gradient(160deg, #1a3422 0%, #0d1b1e 100%)',
   },
   {
-    emoji: '🐋',
+    img: whaleImg,
     label: 'Baleine à bosse',
     region: 'Loango · Mayumba',
     desc: 'Chaque hiver austral, les baleines viennent mettre bas au large.',
@@ -296,10 +301,10 @@ export default function Home() {
             </p>
             <div className="hero-btns">
               <button className="btn-primary" onClick={() => navigate('/map')}>
-                🌍 Explorer la carte
+                <Icon name="globe" className="icon-inline"/>Explorer la carte
               </button>
               <button className="btn-ghost" onClick={() => navigate('/parks')}>
-                🌿 Découvrir les parcs
+                <Icon name="leaf" className="icon-inline"/>Découvrir les parcs
               </button>
             </div>
           </div>
@@ -405,10 +410,13 @@ export default function Home() {
                 >
                   {/* Vignette overlay */}
                   <div className={`wildlife-overlay${activeWild === i ? ' active' : ''}`} />
-                  {/* Emoji animal */}
-                  <div className={`wildlife-emoji${activeWild === i ? ' zoomed' : ''}`}>
-                    {w.emoji}
-                  </div>
+                  {/* Photo de l'animal */}
+                  <img
+                    src={w.img}
+                    alt={w.label}
+                    loading="lazy"
+                    className={`wildlife-photo${activeWild === i ? ' zoomed' : ''}`}
+                  />
                   {/* Info bas */}
                   <div className="wildlife-info">
                     <span className="wildlife-region">{w.region}</span>

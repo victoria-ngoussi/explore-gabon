@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 import { SITE, EMAILJS, isContactFormEnabled } from '../config/site';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import Icon from '../components/Icon/Icon';
 import arbresImg from '../assets/images/contact/arbres.webp';
 import '../styles/global.css';
 import './Contact.css';
@@ -242,15 +243,15 @@ export default function Contact() {
             <div className="contact-practical">
               <div className="contact-practical-title">Infos pratiques</div>
               {[
-                { icon:'✈️', text:'Vols directs depuis Paris (Air France), Istanbul (Turkish Airlines), Casablanca (Royal Air Maroc)' },
-                { icon:'🕐', text:'Décalage horaire : GMT+1 (même heure que Paris en hiver, -1h en été)' },
-                { icon:'💉', text:'Vaccin fièvre jaune obligatoire · Antipaludéen recommandé' },
-                { icon:'💵', text:'Monnaie : Franc CFA (XAF) · 1€ ≈ 655 XAF' },
-                { icon:'🌡️', text:'Température moyenne : 25–30°C toute l\'année · Humidité élevée' },
-                { icon:'📋', text:'Permis ANPN obligatoire pour l\'entrée dans les parcs nationaux' },
+                { icon:'plane', text:'Vols directs depuis Paris (Air France), Istanbul (Turkish Airlines), Casablanca (Royal Air Maroc)' },
+                { icon:'clock', text:'Décalage horaire : GMT+1 (même heure que Paris en hiver, -1h en été)' },
+                { icon:'syringe', text:'Vaccin fièvre jaune obligatoire · Antipaludéen recommandé' },
+                { icon:'banknote', text:'Monnaie : Franc CFA (XAF) · 1€ ≈ 655 XAF' },
+                { icon:'thermometer', text:'Température moyenne : 25–30°C toute l\'année · Humidité élevée' },
+                { icon:'clipboard', text:'Permis ANPN obligatoire pour l\'entrée dans les parcs nationaux' },
               ].map((item,i)=>(
                 <div key={i} className="contact-practical-item">
-                  <span className="contact-practical-icon">{item.icon}</span>
+                  <span className="contact-practical-icon"><Icon name={item.icon}/></span>
                   <span>{item.text}</span>
                 </div>
               ))}
