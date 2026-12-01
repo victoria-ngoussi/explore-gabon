@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { SITE } from '../../config/site';
 import './Footer.css';
 
 export default function Footer() {
@@ -9,47 +10,27 @@ export default function Footer() {
 
           {/* ── Branding + réseaux sociaux ── */}
           <div className="footer-brand">
-            <div className="footer-logo">Explore Gabon</div>
+            <div className="footer-logo">{SITE.name}</div>
             <p className="footer-tagline">
-              Un voyage au cœur de la nature équatoriale africaine.
+              {SITE.tagline}
+            </p>
+            {/* Comptes du site s'ils existent, sinon les comptes officiels, présentés comme tels */}
+            <p className="footer-social-label">
+              {SITE.socials.length ? 'Suivez-nous' : 'Tourisme officiel du Gabon'}
             </p>
             <div className="footer-social">
-              {/*
-                Remplace ces href par tes propres pages une fois créées.
-                En attendant : liens vers les pages officielles tourisme Gabon.
-              */}
-              <a
-                href="https://www.instagram.com/ministeredutourismegabon/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                IG
-              </a>
-              <a
-                href="https://www.facebook.com/TourismeGOUVGA/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                FB
-              </a>
-              <a
-                href="https://x.com/gabontourisme"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X / Twitter"
-              >
-                X
-              </a>
-              <a
-                href="https://www.youtube.com/@gabontourisme"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-              >
-                YT
-              </a>
+              {(SITE.socials.length ? SITE.socials : SITE.officialLinks).map(s => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                >
+                  {s.short}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -104,7 +85,6 @@ export default function Footer() {
                 </a>
               </li>
 
-              {/* Pages internes à créer plus tard */}
               <li><Link to="/mentions-legales">Mentions légales</Link></li>
             </ul>
           </div>
@@ -113,9 +93,8 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span className="footer-copy">
-            © {new Date().getFullYear()} NGOUSSI KOUMBA Victoria Venus — Explore Gabon. Tous droits réservés.
+            © {new Date().getFullYear()} {SITE.owner} — {SITE.name}. Tous droits réservés.
           </span>
-          <span className="footer-lang"> FR / EN</span>
         </div>
       </div>
     </footer>

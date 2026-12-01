@@ -1,5 +1,7 @@
 import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import emailjs from '@emailjs/browser';
+import { SITE, EMAILJS, isContactFormEnabled } from '../config/site';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 import arbresImg from '../assets/images/contact/arbres.webp';
@@ -43,8 +45,12 @@ function FaqItem({ q, a }) {
 
 const FAQS = [
   {
+    q: "Explore Gabon est-il une agence de voyage ?",
+    a: "Non. Explore Gabon est un guide de découverte indépendant : il rassemble des informations sur les provinces, les parcs, la faune et la culture du pays. Pour organiser un séjour, adressez-vous à une agence agréée ou aux services officiels du tourisme gabonais."
+  },
+  {
     q: "Comment organiser un voyage au Gabon ?",
-    a: "Nous vous accompagnons de A à Z : visa, billets d'avion, hébergements, guides locaux certifiés et permis d'entrée dans les parcs nationaux. Remplissez le formulaire et nous vous répondrons sous 48h avec un devis personnalisé."
+    a: "Comptez quatre étapes : demander l'e-visa en ligne, faire le vaccin contre la fièvre jaune, réserver vols et hébergements, puis obtenir les permis d'entrée des parcs nationaux auprès de l'ANPN. La page Voyage détaille chaque étape."
   },
   {
     q: "Quelle est la meilleure période pour visiter ?",
@@ -52,7 +58,7 @@ const FAQS = [
   },
   {
     q: "Faut-il un visa pour entrer au Gabon ?",
-    a: "Oui, la plupart des nationalités nécessitent un visa. Il peut être obtenu à l'arrivée à l'aéroport de Libreville (e-visa disponible sur le portail officiel gabonais). Nous vous guidons dans les démarches administratives."
+    a: "Oui, la plupart des nationalités ont besoin d'un visa. Il se demande en ligne (e-visa) sur le portail officiel gabonais, avant le départ. Les conditions évoluent : vérifiez-les toujours auprès des autorités avant de réserver."
   },
   {
     q: "Les parcs nationaux sont-ils accessibles toute l'année ?",
@@ -60,12 +66,21 @@ const FAQS = [
   },
   {
     q: "Y a-t-il des vaccinations obligatoires ?",
-    a: "La fièvre jaune est obligatoire. La prophylaxie antipaludéenne est fortement recommandée. Consultez votre médecin au moins 4 semaines avant le départ. Nous vous fournirons une liste complète des recommandations sanitaires."
+    a: "La fièvre jaune est obligatoire. La prophylaxie antipaludéenne est fortement recommandée. Consultez votre médecin ou un centre de vaccinations internationales au moins 4 semaines avant le départ."
   },
   {
     q: "Quels types d'hébergements sont disponibles ?",
-    a: "Du lodge écotouristique en pleine forêt aux hôtels de standing à Libreville, en passant par les camps de brousse dans les parcs. Nous sélectionnons uniquement des hébergements respectueux de l'environnement et qui soutiennent les communautés locales."
+    a: "Du lodge écotouristique en pleine forêt aux hôtels de standing à Libreville, en passant par les camps de brousse dans les parcs. Privilégiez les structures écoresponsables qui emploient et soutiennent les communautés locales."
   },
+];
+
+const SUBJECTS = [
+  { value: 'question',   label: 'Question sur un voyage au Gabon' },
+  { value: 'correction', label: 'Signaler une erreur ou une info obsolète' },
+  { value: 'suggestion', label: 'Suggérer un lieu ou un contenu' },
+  { value: 'photo',      label: 'Proposer des photos' },
+  { value: 'partenariat',label: 'Partenariat, presse ou collaboration' },
+  { value: 'autre',      label: 'Autre demande' },
 ];
 
 /* ═══════════════════════════════════════════════════
@@ -74,13 +89,14 @@ const FAQS = [
 export default function Contact() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    prenom: '', nom: '', email: '', telephone: '',
-    sujet: '', pays: '', budget: '', message: '', cgv: false,
-  });
+  const EMPTY_FORM = {
+    prenom: '', nom: '', email: '', sujet: '', pays: '', message: '', cgv: false,
+  };
+  const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent]     = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors]   = useState({});
+  const [sendError, setSendError] = useState('');
 
   const handle = (e) => {
     const { name, value, type, checked } = e.target;
@@ -99,12 +115,39 @@ export default function Contact() {
     return e;
   };
 
-  const handleSubmit = (e) => {
+  /*
+   * Variables disponibles dans le modèle EmailJS :
+   * {{from_name}}, {{reply_to}}, {{subject}}, {{country}}, {{message}}
+   */
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSendError('');
     const errs = validate();
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    if (!isContactFormEnabled) {
+      setSendError("L'envoi de messages n'est pas encore activé sur ce site. Merci de réessayer plus tard.");
+      return;
+    }
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSent(true); }, 1800);
+    try {
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        {
+          from_name: `${form.prenom.trim()} ${form.nom.trim()}`,
+          reply_to:  form.email.trim(),
+          subject:   SUBJECTS.find(s => s.value === form.sujet)?.label ?? form.sujet,
+          country:   form.pays.trim() || 'Non précisé',
+          message:   form.message.trim(),
+        },
+        { publicKey: EMAILJS.publicKey }
+      );
+      setSent(true);
+    } catch {
+      setSendError("Le message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -128,19 +171,19 @@ export default function Contact() {
         <style>{`@keyframes heroBgZoom{from{transform:scale(1)}to{transform:scale(1.06)}}`}</style>
           <Particles/>
           <div className="container">
-            <p className="s-label">Nous contacter</p>
+            <p className="s-label">Contact</p>
             <h1 className="s-title" style={{maxWidth:600}}>
-              Planifiez votre<br/>
+              Une question,<br/>
               <em style={{
                 fontFamily:'var(--font-body)',fontStyle:'italic',
                 fontSize:'.75em',color:'var(--fog)'
-              }}>expédition au Gabon</em>
+              }}>une suggestion ?</em>
             </h1>
             <div className="divider" style={{marginTop:24}}/>
             <p className="s-sub" style={{maxWidth:520}}>
-              Notre équipe de guides certifiés et de spécialistes du tourisme
-              gabonais est à votre disposition pour organiser votre voyage
-              sur mesure — de Libreville aux parcs les plus reculés.
+              Une information à corriger, un lieu à ajouter, des photos à
+              partager ou simplement une question sur le Gabon : écrivez-nous,
+              chaque message est lu.
             </p>
           </div>
         </section>
@@ -152,40 +195,41 @@ export default function Contact() {
           <div className="contact-info">
 
             <div>
-              <div className="contact-info-label">Notre mission</div>
-              <div className="contact-info-title">Un voyage, une expérience unique</div>
+              <div className="contact-info-label">Le projet</div>
+              <div className="contact-info-title">Un guide pour découvrir le Gabon</div>
               <p className="contact-info-text">
-                Explore Gabon connecte les voyageurs du monde entier aux merveilles
-                naturelles et culturelles du Gabon. Chaque voyage est conçu
-                sur mesure, en collaboration avec les communautés locales et
-                les éco-gardes des parcs nationaux.
+                {SITE.name} est un guide de découverte indépendant, créé depuis
+                Libreville pour faire connaître les provinces, les parcs
+                nationaux, la faune et les cultures du pays. Ce n'est pas une
+                agence de voyage : nous ne vendons ni séjours ni réservations.
               </p>
             </div>
 
-            <div>
-              <div className="contact-info-label">Nous joindre</div>
-              <div className="contact-info-title">Libreville, Gabon</div>
-              <p className="contact-info-text">
-                Réponse garantie sous 48 heures ouvrées.
-                Disponibles du lundi au vendredi, 8h–18h (heure de Libreville, GMT+1).
-              </p>
-              <a href="mailto:contact@exploregabon.ga" className="contact-info-link">
-                contact@exploregabon.ga →
-              </a>
-              <a href="tel:+24101000000" className="contact-info-link">
-                +241 01 00 00 00 →
-              </a>
-            </div>
+            {(SITE.contactEmail || SITE.phone) && (
+              <div>
+                <div className="contact-info-label">Nous joindre</div>
+                <div className="contact-info-title">{SITE.city}</div>
+                {SITE.contactEmail && (
+                  <a href={`mailto:${SITE.contactEmail}`} className="contact-info-link">
+                    {SITE.contactEmail} →
+                  </a>
+                )}
+                {SITE.phone && (
+                  <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="contact-info-link">
+                    {SITE.phone} →
+                  </a>
+                )}
+              </div>
+            )}
 
             <div>
-              <div className="contact-info-label">Suivez-nous</div>
+              <div className="contact-info-label">Tourisme officiel</div>
+              <p className="contact-info-text" style={{marginBottom:12}}>
+                Pour les informations officielles, suivez les comptes du
+                tourisme gabonais :
+              </p>
               <div className="contact-socials">
-                {[
-                  { label:'Instagram', href:'https://www.instagram.com/ministeredutourismegabon/' },
-                  { label:'Facebook',  href:'https://www.facebook.com/TourismeGOUVGA/' },
-                  { label:'X',         href:'https://x.com/gabontourisme' },
-                  { label:'YouTube',   href:'https://www.youtube.com/@gabontourisme' },
-                ].map(s=>(
+                {SITE.officialLinks.map(s=>(
                   <a key={s.label} href={s.href}
                      target="_blank" rel="noopener noreferrer"
                      className="contact-social-btn">
@@ -221,13 +265,13 @@ export default function Contact() {
                 <div className="contact-success-icon">✓</div>
                 <div className="contact-success-title">Message envoyé !</div>
                 <p className="contact-success-text">
-                  Merci pour votre message. Notre équipe vous répondra
-                  sous 48 heures ouvrées avec une proposition personnalisée.
+                  Merci pour votre message, il a bien été reçu.
+                  Une réponse vous sera envoyée à l'adresse indiquée.
                 </p>
                 <button
                   className="btn-ghost"
                   style={{marginTop:8}}
-                  onClick={()=>{setSent(false);setForm({prenom:'',nom:'',email:'',telephone:'',sujet:'',pays:'',budget:'',message:'',cgv:false});}}
+                  onClick={()=>{setSent(false);setForm(EMPTY_FORM);}}
                 >
                   Envoyer un autre message
                 </button>
@@ -242,11 +286,10 @@ export default function Contact() {
             ) : (
               <>
                 <h2 className="contact-form-title">
-                  Parlez-nous<br/>de votre projet
+                  Écrivez-nous
                 </h2>
                 <p className="contact-form-sub">
-                  Remplissez ce formulaire et nous vous préparerons
-                  une proposition sur mesure sous 48h.
+                  Les champs marqués d'un astérisque sont obligatoires.
                 </p>
 
                 <form className="contact-form" onSubmit={handleSubmit} noValidate>
@@ -279,7 +322,7 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  {/* Email / Téléphone */}
+                  {/* Email / Pays */}
                   <div className="form-row">
                     <div className="form-group">
                       <label className="form-label">Email *</label>
@@ -295,44 +338,6 @@ export default function Contact() {
                       {errors.email && <span style={{fontSize:'.7rem',color:'rgba(200,80,70,.8)'}}>{errors.email}</span>}
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Téléphone</label>
-                      <input
-                        className="form-input"
-                        name="telephone"
-                        type="tel"
-                        value={form.telephone}
-                        onChange={handle}
-                        placeholder="+33 6 00 00 00 00"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Sujet */}
-                  <div className="form-group">
-                    <label className="form-label">Sujet de la demande *</label>
-                    <select
-                      className="form-select"
-                      name="sujet"
-                      value={form.sujet}
-                      onChange={handle}
-                      style={errors.sujet ? {borderColor:'rgba(200,60,50,.6)'} : {}}
-                    >
-                      <option value="">Choisissez un sujet...</option>
-                      <option value="safari">Safari & observation de la faune</option>
-                      <option value="parcs">Visite des parcs nationaux</option>
-                      <option value="aventure">Expédition aventure en forêt</option>
-                      <option value="baleine">Whale watching & faune marine</option>
-                      <option value="culture">Tourisme culturel & ethnique</option>
-                      <option value="groupe">Voyage en groupe (10+ personnes)</option>
-                      <option value="presse">Presse & partenariat médias</option>
-                      <option value="autre">Autre demande</option>
-                    </select>
-                    {errors.sujet && <span style={{fontSize:'.7rem',color:'rgba(200,80,70,.8)'}}>{errors.sujet}</span>}
-                  </div>
-
-                  {/* Pays / Budget */}
-                  <div className="form-row">
-                    <div className="form-group">
                       <label className="form-label">Pays de résidence</label>
                       <input
                         className="form-input"
@@ -342,22 +347,24 @@ export default function Contact() {
                         placeholder="France"
                       />
                     </div>
-                    <div className="form-group">
-                      <label className="form-label">Budget estimé (€)</label>
-                      <select
-                        className="form-select"
-                        name="budget"
-                        value={form.budget}
-                        onChange={handle}
-                      >
-                        <option value="">Sélectionner...</option>
-                        <option value="500-1500">500 – 1 500 €</option>
-                        <option value="1500-3000">1 500 – 3 000 €</option>
-                        <option value="3000-6000">3 000 – 6 000 €</option>
-                        <option value="6000+">6 000 € et plus</option>
-                        <option value="nd">Non défini</option>
-                      </select>
-                    </div>
+                  </div>
+
+                  {/* Sujet */}
+                  <div className="form-group">
+                    <label className="form-label">Sujet *</label>
+                    <select
+                      className="form-select"
+                      name="sujet"
+                      value={form.sujet}
+                      onChange={handle}
+                      style={errors.sujet ? {borderColor:'rgba(200,60,50,.6)'} : {}}
+                    >
+                      <option value="">Choisissez un sujet...</option>
+                      {SUBJECTS.map(s => (
+                        <option key={s.value} value={s.value}>{s.label}</option>
+                      ))}
+                    </select>
+                    {errors.sujet && <span style={{fontSize:'.7rem',color:'rgba(200,80,70,.8)'}}>{errors.sujet}</span>}
                   </div>
 
                   {/* Message */}
@@ -368,7 +375,7 @@ export default function Contact() {
                       name="message"
                       value={form.message}
                       onChange={handle}
-                      placeholder="Décrivez votre projet de voyage : dates souhaitées, nombre de personnes, intérêts particuliers, questions spécifiques..."
+                      placeholder="Votre question, la page concernée, l'information à corriger..."
                       style={errors.message ? {borderColor:'rgba(200,60,50,.6)'} : {}}
                     />
                     {errors.message && <span style={{fontSize:'.7rem',color:'rgba(200,80,70,.8)'}}>{errors.message}</span>}
@@ -384,24 +391,24 @@ export default function Contact() {
                         onChange={handle}
                       />
                       <span className="form-check-label">
-                        J'accepte que mes données soient utilisées pour traiter
-                        ma demande conformément à la{' '}
-                        <button
-                          type="button"
-                          onClick={()=>alert('Politique de confidentialité à venir.')}
-                          style={{
-                            background:'none',border:'none',padding:0,
-                            color:'var(--lagoon)',cursor:'pointer',
-                            fontFamily:'inherit',fontSize:'inherit',
-                            letterSpacing:'inherit',textDecoration:'underline',
-                          }}
+                        J'accepte que mes données soient utilisées uniquement pour
+                        répondre à mon message, comme décrit dans les{' '}
+                        <Link
+                          to="/mentions-legales"
+                          style={{ color:'var(--lagoon)', textDecoration:'underline' }}
                         >
-                          politique de confidentialité
-                        </button>.
+                          mentions légales
+                        </Link>.
                       </span>
                     </label>
                     {errors.cgv && <span style={{fontSize:'.7rem',color:'rgba(200,80,70,.8)'}}>{errors.cgv}</span>}
                   </div>
+
+                  {sendError && (
+                    <p role="alert" style={{fontSize:'.8rem',color:'rgba(220,100,90,.95)',margin:0}}>
+                      {sendError}
+                    </p>
+                  )}
 
                   {/* Submit */}
                   <button
@@ -420,7 +427,7 @@ export default function Contact() {
                       </>
                     ) : (
                       <>
-                        <span>Envoyer ma demande</span>
+                        <span>Envoyer le message</span>
                         <span className="contact-submit-icon">→</span>
                       </>
                     )}

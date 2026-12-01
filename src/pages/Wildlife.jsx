@@ -694,15 +694,15 @@ export default function Wildlife() {
             <div className="divider gold reveal" style={{ margin:'28px auto' }}/>
             <p className="s-sub reveal" style={{ margin:'0 auto 40px', textAlign:'center' }}>
               Chaque parc national offre des opportunités uniques d'observation.
-              Nos guides certifiés vous emmènent au cœur de la forêt gabonaise.
+              Partez avec un guide agréé par l'ANPN pour observer la faune en toute sécurité.
             </p>
             <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}
                  className="reveal">
               <button className="btn-gold" onClick={() => navigate('/parks')}>
                 Voir les parcs nationaux
               </button>
-              <button className="btn-ghost" onClick={() => navigate('/contact')}>
-                Organiser mon safari
+              <button className="btn-ghost" onClick={() => navigate('/travel')}>
+                Préparer mon voyage
               </button>
             </div>
           </div>

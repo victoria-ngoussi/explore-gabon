@@ -3,6 +3,7 @@
 .footer-brand{ display: flex; flex-direction: column; }
 .footer-logo{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.3em;color:#FAFAFA;text-transform:uppercase;margin-bottom:12px}
 .footer-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(250,250,250,.45);line-height:1.7;max-width:240px;margin-bottom:24px}
+.footer-social-label{font-family:'Jost',sans-serif;font-weight:300;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,250,250,.35);margin-bottom:10px}
 .footer-social{display:flex;gap:12px}
 .footer-social a{width:36px;height:36px;border:1px solid rgba(64,145,108,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:rgba(250,250,250,.5);transition:border-color .3s,color .3s}
 .footer-social a:hover{border-color:#40916C;color:#40916C}

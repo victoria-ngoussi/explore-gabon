@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import { SITE } from '../config/site';
 import '../styles/global.css';
 import './MentionsLegales.css';
 
@@ -88,13 +89,15 @@ export default function MentionsLegales() {
               <div className="ml-section-num">01</div>
               <h2 className="ml-section-title">Éditeur du site</h2>
               <p className="ml-section-text">
-                Le site <strong>Explore Gabon</strong> (exploregabon.ga) est édité par :
+                Le site <strong>{SITE.name}</strong> est édité par :
               </p>
               <div className="ml-highlight">
-                <strong>NGOUSSI KOUMBA Victoria Venus</strong><br/>
-                Propriétaire et créatrice du projet Explore Gabon<br/>
-                Libreville, République du Gabon<br/>
-                Contact : <strong>contact@exploregabon.ga</strong>
+                <strong>{SITE.owner}</strong><br/>
+                Propriétaire et créatrice du projet {SITE.name}<br/>
+                {SITE.city}<br/>
+                Contact : {SITE.contactEmail
+                  ? <strong>{SITE.contactEmail}</strong>
+                  : <>formulaire de la page <strong>Contact</strong></>}
               </div>
               <p className="ml-section-text">
                 Explore Gabon est un site web touristique et éducatif dédié à la
@@ -164,9 +167,14 @@ export default function MentionsLegales() {
               </p>
               <p className="ml-section-text">
                 Les données collectées via le formulaire de contact (nom, prénom,
-                adresse email, message) sont utilisées <strong>uniquement</strong> pour
-                répondre à vos demandes et ne sont jamais transmises à des tiers
+                adresse email, pays, message) sont utilisées <strong>uniquement</strong> pour
+                répondre à vos messages et ne sont jamais transmises à des tiers
                 à des fins commerciales.
+              </p>
+              <p className="ml-section-text">
+                L'envoi des messages passe par le service <strong>EmailJS</strong>,
+                qui transmet le contenu du formulaire par email sans le revendre
+                ni l'exploiter.
               </p>
               <table className="ml-table">
                 <thead>
@@ -180,7 +188,7 @@ export default function MentionsLegales() {
                   {[
                     ['Nom, prénom', 'Identification de la demande', '12 mois'],
                     ['Adresse email', 'Réponse à votre demande', '12 mois'],
-                    ['Téléphone', 'Contact optionnel', '12 mois'],
+                    ['Pays (facultatif)', 'Contexte de la demande', '12 mois'],
                     ['Message', 'Traitement de la demande', '12 mois'],
                   ].map(([d, f, c], i) => (
                     <tr key={i}>
@@ -191,8 +199,10 @@ export default function MentionsLegales() {
               </table>
               <p className="ml-section-text">
                 Pour exercer vos droits ou pour toute question relative à vos
-                données personnelles, contactez-nous à l'adresse :{' '}
-                <a href="mailto:contact@exploregabon.ga">contact@exploregabon.ga</a>
+                données personnelles, écrivez-nous{' '}
+                {SITE.contactEmail
+                  ? <>à l'adresse <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></>
+                  : <>via le formulaire de la page Contact</>}.
               </p>
             </div>
 
@@ -201,32 +211,9 @@ export default function MentionsLegales() {
               <div className="ml-section-num">05</div>
               <h2 className="ml-section-title">Cookies</h2>
               <p className="ml-section-text">
-                Ce site utilise un nombre minimal de cookies, strictement
-                nécessaires à son fonctionnement. Aucun cookie publicitaire
-                ni de traçage tiers n'est utilisé.
-              </p>
-              <table className="ml-table">
-                <thead>
-                  <tr>
-                    <th>Cookie</th>
-                    <th>Type</th>
-                    <th>Utilisation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ['Session React', 'Technique', 'Navigation entre les pages'],
-                    ['Préférences', 'Fonctionnel', 'Mémorisation de vos choix'],
-                  ].map(([c, t, u], i) => (
-                    <tr key={i}>
-                      <td>{c}</td><td>{t}</td><td>{u}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="ml-section-text">
-                Vous pouvez configurer votre navigateur pour refuser les cookies.
-                Cela peut affecter certaines fonctionnalités du site.
+                Ce site ne dépose <strong>aucun cookie</strong> : ni cookie
+                publicitaire, ni outil de mesure d'audience, ni traceur tiers.
+                Aucun bandeau de consentement n'est donc nécessaire.
               </p>
             </div>
 
@@ -265,9 +252,8 @@ export default function MentionsLegales() {
                 vous pouvez nous contacter :
               </p>
               <div className="ml-highlight">
-                <strong>Par email :</strong> contact@exploregabon.ga<br/>
-                <strong>Via le formulaire :</strong> page Contact du site<br/>
-                <strong>Délai de réponse :</strong> 48 heures ouvrées maximum
+                {SITE.contactEmail && <><strong>Par email :</strong> {SITE.contactEmail}<br/></>}
+                <strong>Via le formulaire :</strong> page Contact du site
               </div>
               <div style={{ marginTop: 32, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button className="btn-gold" onClick={() => navigate('/contact')}>

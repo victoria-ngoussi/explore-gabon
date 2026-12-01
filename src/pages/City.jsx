@@ -442,13 +442,13 @@ export default function City() {
           <div className="container">
             <p className="s-label gold reveal">Prêt à partir ?</p>
             <h2 className="s-title reveal" style={{ maxWidth:540, margin:'0 auto' }}>
-              Planifiez votre séjour à {city.name}
+              Préparez votre séjour à {city.name}
             </h2>
             <div className="divider gold reveal" style={{ margin:'28px auto' }}/>
             <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}
                  className="reveal">
-              <button className="btn-gold" onClick={() => navigate('/contact')}>
-                Organiser mon voyage
+              <button className="btn-gold" onClick={() => navigate('/travel')}>
+                Préparer mon voyage
               </button>
               <button className="btn-ghost" onClick={() => navigate('/parks')}>
                 Parcs à proximité

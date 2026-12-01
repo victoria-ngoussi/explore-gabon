@@ -484,18 +484,18 @@ export default function Home() {
         <section className="cta-section">
           <div className="cta-bg" />
           <div className="container cta-content">
-            <p className="s-label gold reveal">Planifiez votre voyage</p>
+            <p className="s-label gold reveal">Préparer votre voyage</p>
             <h2 className="s-title reveal reveal-d1">
               Prêt à explorer<br />le dernier paradis d'Afrique ?
             </h2>
             <div className="divider gold reveal reveal-d2" />
             <p className="s-sub reveal reveal-d2">
-              Contactez-nous pour organiser votre expédition sur mesure
-              au cœur du Gabon équatorial.
+              Visa, vaccins, saisons, budget : tout ce qu'il faut savoir
+              avant de partir au cœur du Gabon équatorial.
             </p>
             <div className="cta-btns reveal reveal-d3">
-              <button className="btn-gold" onClick={() => navigate('/contact')}>
-                Planifier mon voyage
+              <button className="btn-gold" onClick={() => navigate('/travel')}>
+                Préparer mon voyage
               </button>
               <button className="btn-ghost" onClick={() => navigate('/education')}>
                 En savoir plus

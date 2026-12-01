@@ -127,9 +127,9 @@ export default function Navbar() {
           {/* Bouton CTA */}
           <button
             className="navbar-cta"
-            onClick={() => navigate('/contact')}
+            onClick={() => navigate('/map')}
           >
-            Planifier
+            Explorer
           </button>
 
           {/* Burger mobile */}

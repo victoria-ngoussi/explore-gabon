@@ -555,7 +555,7 @@ export default function Parks() {
           textAlign:'center'
         }}>
           <div className="container">
-            <p className="s-label gold reveal">Planifier votre visite</p>
+            <p className="s-label gold reveal">Préparer votre visite</p>
             <h2 className="s-title reveal" style={{ maxWidth:580, margin:'0 auto' }}>
               Prêt à explorer les parcs du Gabon ?
             </h2>
@@ -566,8 +566,8 @@ export default function Parks() {
             </p>
             <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}
                  className="reveal">
-              <button className="btn-gold" onClick={() => navigate('/contact')}>
-                Organiser mon expédition
+              <button className="btn-gold" onClick={() => navigate('/travel')}>
+                Préparer mon voyage
               </button>
               <button className="btn-ghost" onClick={() => navigate('/wildlife')}>
                 Découvrir la faune

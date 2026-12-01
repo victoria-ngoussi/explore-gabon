@@ -608,12 +608,12 @@ export default function Travel() {
             <div className="divider gold reveal" style={{ margin:'28px auto' }}/>
             <p className="s-sub reveal" style={{ margin:'0 auto 40px', textAlign:'center' }}>
               Maintenant que vous êtes parfaitement préparé,
-              explorez nos parcs et planifiez votre expédition.
+              explorez les parcs nationaux et la faune du Gabon.
             </p>
             <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}
                  className="reveal">
               <button className="btn-gold" onClick={() => navigate('/contact')}>
-                Planifier mon voyage
+                Poser une question
               </button>
               <button className="btn-ghost" onClick={() => navigate('/parks')}>
                 Découvrir les parcs
