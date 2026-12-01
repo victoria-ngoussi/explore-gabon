@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
-import arbresImg from '../assets/images/contact/arbres.jpg';
+import arbresImg from '../assets/images/contact/arbres.webp';
 import '../styles/global.css';
 import './Contact.css';
 

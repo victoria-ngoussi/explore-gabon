@@ -7,12 +7,12 @@ import '../styles/global.css';
 import './City.css';
 
 /* ── Images ── */
-import lib1 from '../assets/images/cities/Libreville1.jpg';
-import lib2 from '../assets/images/cities/Libreville2.jpg';
-import lib3 from '../assets/images/cities/Libreville3.jpg';
-import pg1  from '../assets/images/cities/Port_gentil1.jpg';
-import pg2  from '../assets/images/cities/Port_gentil2.jpg';
-import pg3  from '../assets/images/cities/Port_gentil3.jpg';
+import lib1 from '../assets/images/cities/Libreville1.webp';
+import lib2 from '../assets/images/cities/Libreville2.webp';
+import lib3 from '../assets/images/cities/Libreville3.webp';
+import pg1  from '../assets/images/cities/Port_gentil1.webp';
+import pg2  from '../assets/images/cities/Port_gentil2.webp';
+import pg3  from '../assets/images/cities/Port_gentil3.webp';
 
 /* ═══════════════════════════════════════════════════
    DONNÉES VILLES

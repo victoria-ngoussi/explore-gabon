@@ -7,32 +7,32 @@ import '../styles/global.css';
 import './Wildlife.css';
 
 /* ── Images ── */
-import gorilla1  from '../assets/images/wildlife/gorilla1.jpg';
-import gorilla2  from '../assets/images/wildlife/gorilla2.jpg';
-import gorilla3  from '../assets/images/wildlife/gorilla3.jpg';
-import elephant1 from '../assets/images/wildlife/elephant1.jpg';
-import elephant2 from '../assets/images/wildlife/elephant2.jpg';
-import mandrill1 from '../assets/images/wildlife/mandrill1.jpg';
-import mandrill2 from '../assets/images/wildlife/mandrill2.jpg';
-import leopard1  from '../assets/images/wildlife/leopard1.jpg';
-import leopard2  from '../assets/images/wildlife/leopard2.jpg';
-import panthere1 from '../assets/images/wildlife/panthere1.jpg';
-import panthere2 from '../assets/images/wildlife/panthere2.jpg';
-import panthere3 from '../assets/images/wildlife/panthere3.jpg';
-import whale1    from '../assets/images/wildlife/humpback_whale1.jpg';
-import whale2    from '../assets/images/wildlife/humpback_whale2.jpg';
-import whale3    from '../assets/images/wildlife/humpback_whale3.jpg';
-import tortue1   from '../assets/images/wildlife/tortue1.jpg';
-import tortue2   from '../assets/images/wildlife/tortue2.jpg';
-import tortue3   from '../assets/images/wildlife/tortue3.jpg';
-import hippo1    from '../assets/images/wildlife/hippo1.jpg';
-import chimp1    from '../assets/images/wildlife/chimpanze1.jpg';
-import chimp2    from '../assets/images/wildlife/chimpanze2.jpg';
-import parrot1   from '../assets/images/wildlife/perroquet1.jpg';
-import parrot2   from '../assets/images/wildlife/perroquet2.jpg';
-import croco1    from '../assets/images/wildlife/crocodile1.jpg';
-import croco2    from '../assets/images/wildlife/crocodile2.jpg';
-import croco3    from '../assets/images/wildlife/crocodile3.jpg';
+import gorilla1  from '../assets/images/wildlife/gorilla1.webp';
+import gorilla2  from '../assets/images/wildlife/gorilla2.webp';
+import gorilla3  from '../assets/images/wildlife/gorilla3.webp';
+import elephant1 from '../assets/images/wildlife/elephant1.webp';
+import elephant2 from '../assets/images/wildlife/elephant2.webp';
+import mandrill1 from '../assets/images/wildlife/mandrill1.webp';
+import mandrill2 from '../assets/images/wildlife/mandrill2.webp';
+import leopard1  from '../assets/images/wildlife/leopard1.webp';
+import leopard2  from '../assets/images/wildlife/leopard2.webp';
+import panthere1 from '../assets/images/wildlife/panthere1.webp';
+import panthere2 from '../assets/images/wildlife/panthere2.webp';
+import panthere3 from '../assets/images/wildlife/panthere3.webp';
+import whale1    from '../assets/images/wildlife/humpback_whale1.webp';
+import whale2    from '../assets/images/wildlife/humpback_whale2.webp';
+import whale3    from '../assets/images/wildlife/humpback_whale3.webp';
+import tortue1   from '../assets/images/wildlife/tortue1.webp';
+import tortue2   from '../assets/images/wildlife/tortue2.webp';
+import tortue3   from '../assets/images/wildlife/tortue3.webp';
+import hippo1    from '../assets/images/wildlife/hippo1.webp';
+import chimp1    from '../assets/images/wildlife/chimpanze1.webp';
+import chimp2    from '../assets/images/wildlife/chimpanze2.webp';
+import parrot1   from '../assets/images/wildlife/perroquet1.webp';
+import parrot2   from '../assets/images/wildlife/perroquet2.webp';
+import croco1    from '../assets/images/wildlife/crocodile1.webp';
+import croco2    from '../assets/images/wildlife/crocodile2.webp';
+import croco3    from '../assets/images/wildlife/crocodile3.webp';
 
 /* ═══════════════════════════════════════════════════
    DONNÉES

@@ -6,17 +6,17 @@ import '../styles/global.css';
 import './Education.css';
 
 /* ── Images masques ── */
-import masquePunu1  from '../assets/images/education/Masque_punu1.jpg';
-import masquePunu2  from '../assets/images/education/Okuyi_mask_Punu_2.jpg';
-import masqueFang1  from '../assets/images/education/masque_fang1.jpg';
-import masqueFang2  from '../assets/images/education/masque_fang2.jpg';
+import masquePunu1  from '../assets/images/education/Masque_punu1.webp';
+import masquePunu2  from '../assets/images/education/Okuyi_mask_Punu_2.webp';
+import masqueFang1  from '../assets/images/education/masque_fang1.webp';
+import masqueFang2  from '../assets/images/education/masque_fang2.webp';
 
 /* ── Images sections ── */
-import forestImg    from '../assets/images/education/gabon_forest.jpg';
-import histoireImg  from '../assets/images/education/gabon_histoire.jpg';
-import geoImg       from '../assets/images/education/gabon_geo.jpg';
-import cultureImg   from '../assets/images/education/gabon_culture.jpg';
-import villageImg   from '../assets/images/education/gabon_village.jpg';
+import forestImg    from '../assets/images/education/gabon_forest.webp';
+import histoireImg  from '../assets/images/education/gabon_histoire.webp';
+import geoImg       from '../assets/images/education/gabon_geo.webp';
+import cultureImg   from '../assets/images/education/gabon_culture.webp';
+import villageImg   from '../assets/images/education/gabon_village.webp';
 
 /* ═══════════════════════════════════════════════════
    DONNÉES

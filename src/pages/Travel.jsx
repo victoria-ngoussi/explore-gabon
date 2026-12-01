@@ -6,10 +6,10 @@ import '../styles/global.css';
 import './Travel.css';
 
 /* ── Images ── */
-import airportImg  from '../assets/images/travel/gabon_airport.jpg';
-import passportImg from '../assets/images/travel/travel_passport.jpg';
-import healthImg   from '../assets/images/travel/tropical_health.jpg';
-import vaccineImg  from '../assets/images/travel/vaccine.jpg';
+import airportImg  from '../assets/images/travel/gabon_airport.webp';
+import passportImg from '../assets/images/travel/travel_passport.webp';
+import healthImg   from '../assets/images/travel/tropical_health.webp';
+import vaccineImg  from '../assets/images/travel/vaccine.webp';
 
 /* ═══════════════════════════════════════════════════
    DONNÉES
