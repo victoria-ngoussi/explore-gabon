@@ -112,19 +112,18 @@ export default function MentionsLegales() {
               <div className="ml-section-num">02</div>
               <h2 className="ml-section-title">Hébergement</h2>
               <p className="ml-section-text">
-                Ce site est hébergé par la plateforme <strong>Vercel Inc.</strong>,
+                Ce site est hébergé par la plateforme <strong>Netlify, Inc.</strong>,
                 dont le siège social est situé au :
               </p>
               <div className="ml-highlight">
-                <strong>Vercel Inc.</strong><br/>
-                340 Pine Street, Suite 701<br/>
-                San Francisco, CA 94104, États-Unis<br/>
-                Site web : <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>
+                <strong>Netlify, Inc.</strong><br/>
+                512 2nd Street, Suite 200<br/>
+                San Francisco, CA 94107, États-Unis<br/>
+                Site web : <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">netlify.com</a>
               </div>
               <p className="ml-section-text">
-                Le site est développé avec <strong>React.js</strong> et déployé
-                sur l'infrastructure cloud de Vercel, offrant une disponibilité
-                mondiale et des temps de chargement optimisés.
+                Le site est développé avec <strong>React</strong> et <strong>Vite</strong>,
+                et déployé sur le réseau mondial de Netlify.
               </p>
             </div>
 
